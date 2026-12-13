@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@poli_pick | 청년 지원금 & 알짜 할인 공식 신청 링크 모음</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --primary: #1B2A4A;
+      --primary-soft: #E8EDF5;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: rgba(27, 42, 74, 0.09);
+      --radius: 16px;
+      --policy-bg: #E6F7F4;
+      --policy-fg: #0F766E;
+      --deal-bg: #FFF1E6;
+      --deal-fg: #C2410C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 20px rgba(27, 42, 74, 0.16);
+    }
+
+    .handle {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pinned-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pinned-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(27, 42, 74, 0.14);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .pinned-btn span.sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+
+    .pinned-btn:active {
+      transform: scale(0.98);
+    }
+
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 8px 0 14px;
+      margin-bottom: 6px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 3px 12px rgba(27, 42, 74, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(27, 42, 74, 0.09);
+    }
+
+    .link-card:active {
+      transform: scale(0.99);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-policy {
+      background: var(--policy-bg);
+      color: var(--policy-fg);
+    }
+
+    .badge-deal {
+      background: var(--deal-bg);
+      color: var(--deal-fg);
+    }
+
+    .deadline {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.42;
+      word-break: keep-all;
+    }
+
+    .card-meta {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="avatar">P</div>
+      <h1 class="handle">@poli_pick</h1>
+      <p class="subtitle">청년 지원금 &amp; 알짜 할인 공식 신청 링크 모음</p>
+    </header>
+
+    <section class="pinned-grid" aria-label="고정 공식 사이트">
+      <a class="pinned-btn" href="https://www.youthcenter.go.kr" target="_blank" rel="noopener noreferrer">
+        <span>온통청년 공식 홈페이지</span>
+        <span class="sub">청년정책 통합검색</span>
+      </a>
+      <a class="pinned-btn" href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener noreferrer">
+        <span>보조금24 바로가기</span>
+        <span class="sub">정부24 맞춤 혜택</span>
+      </a>
+    </section>
+
+    <section class="controls" aria-label="검색 및 필터">
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="공고·이벤트 제목 검색..."
+          autocomplete="off"
+        />
+      </div>
+      <div class="filter-row" role="tablist" aria-label="카테고리 필터">
+        <button class="filter-btn active" data-filter="전체" type="button">전체</button>
+        <button class="filter-btn" data-filter="청년정책" type="button">청년정책</button>
+        <button class="filter-btn" data-filter="생활·할인" type="button">생활·할인</button>
+      </div>
+    </section>
+
+    <section id="linkList" class="list" aria-live="polite">
+      <div class="empty-state">링크 목록을 불러오는 중입니다...</div>
+    </section>
+
+    <footer class="footer">
+      최신 인스타그램 카드뉴스 업로드 시 자동 업데이트됩니다.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const linkListEl = document.getElementById("linkList");
+      const searchInput = document.getElementById("searchInput");
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+
+      let allLinks = [];
+      let currentFilter = "전체";
+      let currentQuery = "";
+
+      function normalizeCategory(raw) {
+        const val = String(raw || "").trim();
+        if (val === "청년정책" || val === "youth_policy") {
+          return "청년정책";
+        }
+        return "생활·할인";
+      }
+
+      function formatDeadline(rawDeadline) {
+        const d = String(rawDeadline || "").trim();
+        if (!d) return "상시·조기마감";
+        const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m) {
+          const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+          const now = new Date();
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const diffDays = Math.round((target - today) / 86400000);
+          if (diffDays > 0) return `D-${diffDays} (${m[2]}.${m[3]})`;
+          if (diffDays === 0) return `D-DAY (${m[2]}.${m[3]})`;
+          return `마감 (${m[2]}.${m[3]})`;
+        }
+        return d;
+      }
+
+      function formatPostedAt(rawPosted) {
+        const s = String(rawPosted || "").trim();
+        return s ? s.slice(0, 10) : "";
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function render() {
+        const q = currentQuery.trim().toLowerCase();
+        const filtered = allLinks.filter((item) => {
+          const cat = normalizeCategory(item.category);
+          if (currentFilter !== "전체" && cat !== currentFilter) return false;
+          if (q && !String(item.title || "").toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (!filtered.length) {
+          linkListEl.innerHTML = '<div class="empty-state">조건에 맞는 공고·이벤트 링크가 없습니다.</div>';
+          return;
+        }
+
+        linkListEl.innerHTML = filtered
+          .map((item) => {
+            const cat = normalizeCategory(item.category);
+            const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
+            const deadlineText = formatDeadline(item.deadline);
+            const postedDate = formatPostedAt(item.posted_at);
+            const url = String(item.url || "").trim() || "https://www.youthcenter.go.kr";
+
+            return `
+              <a class="link-card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+                <div class="card-top">
+                  <span class="badge ${badgeClass}">${escapeHtml(cat)}</span>
+                  <span class="deadline">${escapeHtml(deadlineText)}</span>
+                </div>
+                <div class="card-title">${escapeHtml(item.title || "공식 링크 바로가기")}</div>
+                <div class="card-meta">
+                  <span>${postedDate ? `게시일 ${escapeHtml(postedDate)}` : ""}</span>
+                  <span>바로가기 ↗</span>
+                </div>
+              </a>
+            `;
+          })
+          .join("");
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter || "전체";
+          filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        currentQuery = e.target.value || "";
+        render();
+      });
+
+      fetch("links.json", { cache: "no-store" })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          const items = Array.isArray(data) ? data : [];
+          allLinks = items.sort((a, b) =>
+            String(b.posted_at || "").localeCompare(String(a.posted_at || ""))
+          );
+          render();
+        })
+        .catch(() => {
+          linkListEl.innerHTML = '<div class="empty-state">링크 데이터를 불러오지 못했습니다.</div>';
+        });
+    })();
+  </script>
+</body>
+</html>
