@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>혜택 상세 | @poli_pick</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --primary: #1B2A4A;
+      --primary-soft: #E8EDF5;
+      --accent: #FF6B35;
+      --accent-soft: #FFF1EA;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: rgba(27, 42, 74, 0.1);
+      --radius: 16px;
+      --policy-bg: #E6F7F4;
+      --policy-fg: #0F766E;
+      --deal-bg: #FFF1E6;
+      --deal-fg: #C2410C;
+      --expired-bg: #F1F5F9;
+      --expired-fg: #64748B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(27, 42, 74, 0.04);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .back-link:active {
+      transform: scale(0.98);
+      background: #F8FAFC;
+    }
+
+    .brand-tag {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      opacity: 0.75;
+    }
+
+    .detail-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: 0 8px 24px rgba(27, 42, 74, 0.06);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .post-no-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge-policy {
+      background: var(--policy-bg);
+      color: var(--policy-fg);
+    }
+
+    .badge-deal {
+      background: var(--deal-bg);
+      color: var(--deal-fg);
+    }
+
+    .deadline {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .deadline.is-expired-badge {
+      background: var(--expired-bg);
+      color: var(--expired-fg);
+    }
+
+    .detail-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      background: #F8FAFC;
+      border: 1px solid rgba(27, 42, 74, 0.08);
+      border-radius: 13px;
+      padding: 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #1E293B;
+      word-break: keep-all;
+    }
+
+    .summary-label {
+      flex-shrink: 0;
+      min-width: 56px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .summary-value {
+      flex: 1;
+      min-width: 0;
+      font-weight: 500;
+    }
+
+    .summary-plain {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #334155;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    .posted-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(27, 42, 74, 0.07);
+      margin-bottom: 16px;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 18px;
+      border-radius: 13px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 20px rgba(255, 107, 53, 0.28);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.985);
+    }
+
+    .cta-btn.is-expired-cta {
+      background: var(--primary);
+      box-shadow: 0 6px 16px rgba(27, 42, 74, 0.18);
+    }
+
+    .nav-section {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prev-next-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--primary);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.98);
+      background: #F8FAFC;
+    }
+
+    .nav-btn.is-next {
+      text-align: right;
+    }
+
+    .nav-btn.is-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .nav-dir {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .nav-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .all-list-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: opacity 0.15s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 18px;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .empty-state .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <a class="back-link" href="index.html">← 전체 목록으로</a>
+      <span class="brand-tag">@poli_pick</span>
+    </div>
+
+    <div id="detailRoot">
+      <div class="empty-state">혜택 정보를 불러오는 중입니다...</div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const detailRoot = document.getElementById("detailRoot");
+
+      function normalizeCategory(raw) {
+        const val = String(raw || "").trim();
+        if (val === "청년정책" || val === "youth_policy") {
+          return "청년정책";
+        }
+        return "생활·할인";
+      }
+
+      function normalizePostNo(raw) {
+        const digits = String(raw || "").replace(/[^0-9]/g, "");
+        if (!digits) return "";
+        const num = Number(digits);
+        if (!Number.isFinite(num) || num <= 0) return "";
+        return String(num).padStart(3, "0");
+      }
+
+      function getTargetPostNo() {
+        const params = new URLSearchParams(window.location.search);
+        const queryNo = normalizePostNo(params.get("no"));
+        if (queryNo) return queryNo;
+        const hashNo = normalizePostNo(String(window.location.hash || "").replace(/^#(?:post-)?/i, ""));
+        return hashNo;
+      }
+
+      function parseDeadlineEndDate(rawDeadline, rawPostedAt) {
+        const d = String(rawDeadline || "").trim();
+        if (!d) return null;
+
+        const now = new Date();
+        const postedYearMatch = String(rawPostedAt || "").match(/^(\d{4})/);
+        let fallbackYear = postedYearMatch ? Number(postedYearMatch[1]) : now.getFullYear();
+
+        const fullMatches = [...d.matchAll(/(\d{4})[.\-/년]\s*(\d{1,2})[.\-/월]\s*(\d{1,2})/g)];
+        if (fullMatches.length > 0) {
+          const last = fullMatches[fullMatches.length - 1];
+          const y = Number(last[1]);
+          const m = Number(last[2]);
+          const day = Number(last[3]);
+          fallbackYear = y;
+          const afterIndex = (last.index || 0) + last[0].length;
+          const tail = d.slice(afterIndex);
+          const tailMd = [...tail.matchAll(/(\d{1,2})\s*(?:[.\-/]|월\s*)\s*(\d{1,2})\s*일?/g)];
+          if (tailMd.length > 0) {
+            const tLast = tailMd[tailMd.length - 1];
+            return new Date(fallbackYear, Number(tLast[1]) - 1, Number(tLast[2]));
+          }
+          return new Date(y, m - 1, day);
+        }
+
+        const mdMatches = [...d.matchAll(/(\d{1,2})\s*(?:[.\-/]|월\s*)\s*(\d{1,2})\s*일?/g)];
+        if (mdMatches.length > 0) {
+          const last = mdMatches[mdMatches.length - 1];
+          return new Date(fallbackYear, Number(last[1]) - 1, Number(last[2]));
+        }
+
+        return null;
+      }
+
+      function isItemExpired(item) {
+        const endDate = parseDeadlineEndDate(item.deadline, item.posted_at);
+        if (!endDate || Number.isNaN(endDate.getTime())) return false;
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        return endDate < today;
+      }
+
+      function formatDeadline(rawDeadline, rawPostedAt, expired) {
+        const d = String(rawDeadline || "").trim();
+        if (!d) return "상시·조기마감";
+        const endDate = parseDeadlineEndDate(d, rawPostedAt);
+        if (endDate && !Number.isNaN(endDate.getTime())) {
+          const now = new Date();
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const diffDays = Math.round((endDate - today) / 86400000);
+          const mm = String(endDate.getMonth() + 1).padStart(2, "0");
+          const dd = String(endDate.getDate()).padStart(2, "0");
+          if (expired || diffDays < 0) return `마감 (${mm}.${dd})`;
+          if (diffDays === 0) return `D-DAY (${mm}.${dd})`;
+          return `D-${diffDays} (${mm}.${dd})`;
+        }
+        return d;
+      }
+
+      function formatPostedAt(rawPosted) {
+        const s = String(rawPosted || "").trim();
+        return s ? s.slice(0, 10) : "";
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderSummaryHtml(rawSummary) {
+        const text = String(rawSummary || "").trim();
+        if (!text) return "";
+
+        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const rows = lines.map((line) => {
+          const m = line.match(/^(대상|혜택|신청방법|신청|기간|문의)\s*[:：]\s*(.+)$/);
+          if (m) {
+            return `
+              <div class="summary-row">
+                <span class="summary-label">${escapeHtml(m[1])}</span>
+                <span class="summary-value">${escapeHtml(m[2])}</span>
+              </div>
+            `;
+          }
+          return `<div class="summary-plain">${escapeHtml(line)}</div>`;
+        });
+
+        return `<div class="summary-card">${rows.join("")}</div>`;
+      }
+
+      function renderNotFound(message) {
+        detailRoot.innerHTML = `
+          <div class="empty-state">
+            <p>${escapeHtml(message)}</p>
+            <a class="back-home-btn" href="index.html">전체 혜택 목록 보기</a>
+          </div>
+        `;
+      }
+
+      function renderDetail(item, prevItem, nextItem) {
+        const pno = normalizePostNo(item.post_no);
+        const cat = normalizeCategory(item.category);
+        const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
+        const expired = isItemExpired(item);
+        const deadlineText = formatDeadline(item.deadline, item.posted_at, expired);
+        const postedDate = formatPostedAt(item.posted_at);
+        const url = String(item.source_url || item.url || "").trim() || "https://www.youthcenter.go.kr";
+        const title = String(item.title || "공식 링크 바로가기").trim();
+
+        document.title = `[#${pno}] ${title} | @poli_pick`;
+
+        const prevPno = prevItem ? normalizePostNo(prevItem.post_no) : "";
+        const nextPno = nextItem ? normalizePostNo(nextItem.post_no) : "";
+
+        detailRoot.innerHTML = `
+          <article class="detail-card">
+            <div class="meta-row">
+              <span class="post-no-badge">#${escapeHtml(pno)}</span>
+              <span class="badge ${badgeClass}">${escapeHtml(cat)}</span>
+              <span class="deadline${expired ? " is-expired-badge" : ""}">${escapeHtml(deadlineText)}</span>
+            </div>
+
+            <h1 class="detail-title">${escapeHtml(title)}</h1>
+
+            ${renderSummaryHtml(item.summary)}
+
+            <div class="posted-row">
+              <span>${postedDate ? `게시일 ${escapeHtml(postedDate)}` : "게시일 정보 없음"}</span>
+              <span>${item.deadline ? escapeHtml(item.deadline) : "상시 · 조기마감"}</span>
+            </div>
+
+            <a
+              class="cta-btn${expired ? " is-expired-cta" : ""}"
+              href="${escapeHtml(url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              출처 · 신청 바로가기 ↗
+            </a>
+          </article>
+
+          <nav class="nav-section" aria-label="이전 및 다음 혜택 이동">
+            <div class="prev-next-grid">
+              ${
+                prevItem
+                  ? `<a class="nav-btn" href="detail.html?no=${encodeURIComponent(prevPno)}">
+                      <span class="nav-dir">‹ 이전 혜택 (#${escapeHtml(prevPno)})</span>
+                      <span class="nav-title">${escapeHtml(prevItem.title || "")}</span>
+                    </a>`
+                  : `<span class="nav-btn is-disabled" aria-disabled="true">
+                      <span class="nav-dir">‹ 이전 혜택</span>
+                      <span class="nav-title">없음</span>
+                    </span>`
+              }
+              ${
+                nextItem
+                  ? `<a class="nav-btn is-next" href="detail.html?no=${encodeURIComponent(nextPno)}">
+                      <span class="nav-dir">다음 혜택 (#${escapeHtml(nextPno)}) ›</span>
+                      <span class="nav-title">${escapeHtml(nextItem.title || "")}</span>
+                    </a>`
+                  : `<span class="nav-btn is-next is-disabled" aria-disabled="true">
+                      <span class="nav-dir">다음 혜택 ›</span>
+                      <span class="nav-title">없음</span>
+                    </span>`
+              }
+            </div>
+            <a class="all-list-btn" href="index.html">다른 혜택 더 보기</a>
+          </nav>
+        `;
+      }
+
+      const targetNo = getTargetPostNo();
+      if (!targetNo) {
+        renderNotFound("조회할 게시물 번호(?no=011)가 지정되지 않았습니다.");
+        return;
+      }
+
+      fetch("links.json", { cache: "no-store" })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          const items = (Array.isArray(data) ? data : []).sort((a, b) => {
+            const dtCmp = String(b.posted_at || "").localeCompare(String(a.posted_at || ""));
+            if (dtCmp !== 0) return dtCmp;
+            return Number(normalizePostNo(b.post_no) || 0) - Number(normalizePostNo(a.post_no) || 0);
+          });
+
+          const idx = items.findIndex((item) => normalizePostNo(item.post_no) === targetNo);
+          if (idx === -1) {
+            renderNotFound(`#${targetNo}번 혜택 정보를 찾을 수 없습니다.`);
+            return;
+          }
+
+          const currentItem = items[idx];
+          // items is sorted newest-first: idx+1 is older (prev), idx-1 is newer (next)
+          const prevItem = idx + 1 < items.length ? items[idx + 1] : null;
+          const nextItem = idx - 1 >= 0 ? items[idx - 1] : null;
+          renderDetail(currentItem, prevItem, nextItem);
+        })
+        .catch(() => {
+          renderNotFound("혜택 데이터를 불러오지 못했습니다.");
+        });
+    })();
+  </script>
+</body>
+</html>
