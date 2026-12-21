@@ -10,14 +10,15 @@
     :root {
       --bg: #FAF7F2;
       --primary: #1B2A4A;
-      --primary-soft: #E8EDF5;
+      --primary-soft: #EEF2F8;
       --accent: #FF6B35;
-      --accent-soft: #FFF1EA;
+      --accent-soft: #FFF5F0;
       --card: #FFFFFF;
       --text: #1E293B;
       --muted: #64748B;
       --border: rgba(27, 42, 74, 0.1);
-      --radius: 16px;
+      --divider: rgba(27, 42, 74, 0.08);
+      --radius: 18px;
       --policy-bg: #E6F7F4;
       --policy-fg: #0F766E;
       --deal-bg: #FFF1E6;
@@ -36,7 +37,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      line-height: 1.55;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
@@ -89,7 +90,7 @@
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 18px;
+      padding: 22px 18px 20px;
       box-shadow: 0 8px 24px rgba(27, 42, 74, 0.06);
     }
 
@@ -149,11 +150,19 @@
     }
 
     .detail-title {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--primary);
-      line-height: 1.38;
+      line-height: 1.36;
       letter-spacing: -0.02em;
+      word-break: keep-all;
+      margin-bottom: 6px;
+    }
+
+    .detail-subtitle {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
       word-break: keep-all;
       margin-bottom: 16px;
     }
@@ -172,71 +181,177 @@
       font-weight: 700;
     }
 
-    .info-sections {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* 상단 핵심 한눈에 보기 하이라이트 카드 (유일한 강조 박스) */
+    .highlight-card {
+      background: linear-gradient(180deg, #FFF7F3 0%, #FFFDFB 100%);
+      border: 1.5px solid rgba(255, 107, 53, 0.24);
+      border-radius: 15px;
+      padding: 16px 15px;
+      margin-bottom: 6px;
+    }
+
+    .highlight-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+    }
+
+    .highlight-benefit {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      word-break: keep-all;
       margin-bottom: 14px;
     }
 
-    .info-card {
-      background: #F8FAFC;
-      border: 1px solid rgba(27, 42, 74, 0.08);
-      border-radius: 13px;
-      padding: 13px 14px;
+    .highlight-benefit .num-hl {
+      color: var(--accent);
     }
 
-    .info-card.is-caution {
-      background: #FFFBEB;
-      border-color: rgba(245, 158, 11, 0.25);
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 107, 53, 0.16);
     }
 
-    .info-card-title {
+    .quick-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .quick-cell.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .quick-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .quick-value {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* 본문: 박스 남발 대신 흰 배경 + 얇은 구분선 */
+    .content-sections {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .content-section {
+      padding: 18px 2px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .content-section:first-child {
+      border-top: none;
+    }
+
+    .section-title {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
+      gap: 7px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--primary);
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
     }
 
-    .info-card.is-caution .info-card-title {
+    .section-title.is-caution {
       color: #B45309;
     }
 
-    .info-card-body {
-      font-size: 14px;
-      line-height: 1.58;
-      color: #1E293B;
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bullet-item {
+      position: relative;
+      padding-left: 15px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text);
       word-break: keep-all;
-      white-space: pre-line;
-      font-weight: 500;
+      font-weight: 450;
+    }
+
+    .bullet-item::before {
+      content: "•";
+      position: absolute;
+      left: 1px;
+      top: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .sub-note {
+      display: block;
+      margin-top: 4px;
+      padding-left: 15px;
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--muted);
+      word-break: keep-all;
+      font-weight: 400;
+    }
+
+    .bullet-item + .sub-note-row {
+      margin-top: -3px;
+    }
+
+    .sub-note-row {
+      padding-left: 15px;
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .num-hl {
+      font-weight: 800;
+      color: var(--primary);
     }
 
     .step-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .step-item {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      font-size: 14px;
-      line-height: 1.52;
-      color: #1E293B;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--text);
       word-break: keep-all;
       font-weight: 500;
     }
 
     .step-num {
       flex-shrink: 0;
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: var(--primary);
       color: #FFFFFF;
@@ -245,24 +360,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .caution-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .caution-item {
       position: relative;
-      padding-left: 14px;
+      padding-left: 15px;
       font-size: 13.5px;
-      line-height: 1.52;
-      color: #78350F;
+      line-height: 1.62;
+      color: #475569;
       word-break: keep-all;
-      font-weight: 500;
     }
 
     .caution-item::before {
@@ -274,51 +388,11 @@
       font-weight: 800;
     }
 
-    .summary-card {
-      background: #F8FAFC;
-      border: 1px solid rgba(27, 42, 74, 0.08);
-      border-radius: 13px;
-      padding: 14px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .summary-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: #1E293B;
-      word-break: keep-all;
-    }
-
-    .summary-label {
-      flex-shrink: 0;
-      min-width: 56px;
-      text-align: center;
-      padding: 2px 8px;
-      border-radius: 7px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .summary-value {
-      flex: 1;
-      min-width: 0;
-      font-weight: 500;
-    }
-
-    .summary-plain {
-      font-size: 14.5px;
-      line-height: 1.6;
-      color: #334155;
-      white-space: pre-line;
+    .caution-note {
+      padding-left: 15px;
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--muted);
       word-break: keep-all;
     }
 
@@ -328,9 +402,8 @@
       justify-content: space-between;
       font-size: 12.5px;
       color: var(--muted);
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(27, 42, 74, 0.07);
-      margin-bottom: 16px;
+      padding: 14px 2px 16px;
+      border-top: 1px solid var(--divider);
     }
 
     .cta-btn {
@@ -370,7 +443,7 @@
 
     .prev-next-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
     }
 
@@ -378,6 +451,8 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-width: 0;
+      overflow: hidden;
       min-height: 54px;
       padding: 10px 12px;
       border-radius: 12px;
@@ -597,85 +672,152 @@
           .replace(/'/g, "&#39;");
       }
 
-      function renderSummaryHtml(rawSummary) {
-        const text = String(rawSummary || "").trim();
-        if (!text) return "";
-
-        const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-        const rows = lines.map((line) => {
-          const m = line.match(/^(대상|혜택|신청방법|신청|기간|문의)\s*[:：]\s*(.+)$/);
-          if (m) {
-            return `
-              <div class="summary-row">
-                <span class="summary-label">${escapeHtml(m[1])}</span>
-                <span class="summary-value">${escapeHtml(m[2])}</span>
-              </div>
-            `;
-          }
-          return `<div class="summary-plain">${escapeHtml(line)}</div>`;
-        });
-
-        return `<div class="summary-card">${rows.join("")}</div>`;
+      function highlightKeywords(rawText) {
+        const escaped = escapeHtml(rawText);
+        // 금액(만원, 원, %), 나이(만 19~39세), 기간/날짜(2년, 12월 31일, 2026.12.10) 등 핵심 숫자 강조
+        return escaped.replace(
+          /(만\s*\d+(?:\s*[~～-]\s*\d+)?\s*세|\d[\d,.]*(?:\s*만\s*\d[\d,.]*\s*천?|\s*만|\s*천|\s*억)?\s*(?:원|만원|%|개월|년)|20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}|\d{1,2}월\s*\d{1,2}일|\d{1,2}\.\d{1,2})/g,
+          '<strong class="num-hl">$1</strong>'
+        );
       }
 
-      function renderDetailsHtml(item) {
-        const details = item && typeof item.details === "object" && item.details ? item.details : null;
-        if (!details) {
-          return renderSummaryHtml(item.summary);
-        }
+      function splitToStructuredLines(rawText) {
+        const text = String(rawText || "").trim();
+        if (!text) return [];
+        const normalized = text
+          .replace(/\s+-\s+/g, "\n- ")
+          .replace(/(?<!^)\s*\*+\s*/g, "\n* ")
+          .replace(/(?<!^)\s*※\s*/g, "\n※ ");
 
+        const entries = [];
+        for (const rawLine of normalized.split(/\r?\n/)) {
+          const line = rawLine.trim();
+          if (!line) continue;
+
+          if (/^[*※]/.test(line) || /^\([^)]*(?:불가|제외|충족|한정|포함)[^)]*\)$/.test(line)) {
+            entries.push({ type: "note", text: line });
+            continue;
+          }
+
+          // 문장 끝에 괄호형 예외/부가 조건이 붙은 경우 본문은 유지하고 '(신청불가)' 등만 분리 가능
+          const cleanBullet = line.replace(/^[-•·]\s*/, "").trim();
+          if (cleanBullet) {
+            entries.push({ type: "bullet", text: cleanBullet });
+          }
+        }
+        return entries;
+      }
+
+      function renderRichBulletList(rawText) {
+        const entries = splitToStructuredLines(rawText);
+        if (entries.length === 0) return "";
+        return `
+          <ul class="bullet-list">
+            ${entries
+              .map((entry) => {
+                if (entry.type === "note") {
+                  return `<li class="sub-note-row">${highlightKeywords(entry.text)}</li>`;
+                }
+                return `<li class="bullet-item">${highlightKeywords(entry.text)}</li>`;
+              })
+              .join("")}
+          </ul>
+        `;
+      }
+
+      function parseSummaryFallback(rawSummary) {
+        const lines = String(rawSummary || "")
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+        const out = { target: "", benefit: "", apply: "" };
+        for (const line of lines) {
+          const m = line.match(/^(대상|혜택|신청방법|신청)\s*[:：]\s*(.+)$/);
+          if (!m) continue;
+          if (m[1] === "대상") out.target = m[2];
+          else if (m[1] === "혜택") out.benefit = m[2];
+          else out.apply = m[2];
+        }
+        return out;
+      }
+
+      function renderHighlightCard(item, details, fallback) {
+        const headline =
+          String(details.headline_benefit || "").trim() ||
+          fallback.benefit ||
+          String(item.title || "").trim();
+        const quickTarget =
+          String(details.quick_target || "").trim() ||
+          fallback.target ||
+          "상세 조건 확인";
+        const quickPeriod =
+          String(details.quick_period || details.period || "").trim() ||
+          String(item.deadline || "").trim() ||
+          "상시 · 공고별 상이";
+        const quickRegion =
+          String(details.quick_region || "").trim() || "전국";
+
+        return `
+          <section class="highlight-card" aria-label="핵심 한눈에 보기">
+            <span class="highlight-eyebrow">핵심 혜택 한눈에 보기</span>
+            <div class="highlight-benefit">${highlightKeywords(headline)}</div>
+            <div class="quick-grid">
+              <div class="quick-cell">
+                <span class="quick-label">지역</span>
+                <span class="quick-value">${escapeHtml(quickRegion)}</span>
+              </div>
+              <div class="quick-cell">
+                <span class="quick-label">기간</span>
+                <span class="quick-value">${escapeHtml(quickPeriod)}</span>
+              </div>
+              <div class="quick-cell is-full">
+                <span class="quick-label">대상</span>
+                <span class="quick-value">${highlightKeywords(quickTarget)}</span>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderBodySections(item, details, fallback) {
         const sections = [];
 
-        if (String(details.overview || "").trim()) {
+        const targetText = String(details.target || fallback.target || "").trim();
+        if (targetText) {
           sections.push(`
-            <section class="info-card">
-              <h2 class="info-card-title">한눈에 보기</h2>
-              <div class="info-card-body">${escapeHtml(details.overview)}</div>
+            <section class="content-section">
+              <h2 class="section-title">지원 대상 · 참여 조건</h2>
+              ${renderRichBulletList(targetText)}
             </section>
           `);
         }
 
-        if (String(details.target || "").trim()) {
+        const benefitText = String(details.benefit || fallback.benefit || "").trim();
+        if (benefitText) {
           sections.push(`
-            <section class="info-card">
-              <h2 class="info-card-title">지원 대상 · 참여 조건</h2>
-              <div class="info-card-body">${escapeHtml(details.target)}</div>
-            </section>
-          `);
-        }
-
-        if (String(details.benefit || "").trim()) {
-          sections.push(`
-            <section class="info-card">
-              <h2 class="info-card-title">혜택 내용 · 금액</h2>
-              <div class="info-card-body">${escapeHtml(details.benefit)}</div>
-            </section>
-          `);
-        }
-
-        if (String(details.period || "").trim()) {
-          sections.push(`
-            <section class="info-card">
-              <h2 class="info-card-title">신청 · 행사 기간</h2>
-              <div class="info-card-body">${escapeHtml(details.period)}</div>
+            <section class="content-section">
+              <h2 class="section-title">혜택 상세</h2>
+              ${renderRichBulletList(benefitText)}
             </section>
           `);
         }
 
         const steps = Array.isArray(details.how_to_apply)
           ? details.how_to_apply.map((s) => String(s || "").trim()).filter(Boolean)
-          : [];
+          : fallback.apply
+            ? [fallback.apply]
+            : [];
         if (steps.length > 0) {
           sections.push(`
-            <section class="info-card">
-              <h2 class="info-card-title">신청 · 참여 방법</h2>
+            <section class="content-section">
+              <h2 class="section-title">신청 · 참여 방법</h2>
               <ol class="step-list">
                 ${steps
                   .map(
                     (step, i) => `
                   <li class="step-item">
                     <span class="step-num">${i + 1}</span>
-                    <span>${escapeHtml(step)}</span>
+                    <span>${highlightKeywords(step)}</span>
                   </li>
                 `
                   )
@@ -690,20 +832,23 @@
           : [];
         if (cautions.length > 0) {
           sections.push(`
-            <section class="info-card is-caution">
-              <h2 class="info-card-title">주의사항 · 확인 포인트</h2>
+            <section class="content-section">
+              <h2 class="section-title is-caution">주의사항 · 확인 포인트</h2>
               <ul class="caution-list">
-                ${cautions.map((c) => `<li class="caution-item">${escapeHtml(c)}</li>`).join("")}
+                ${cautions
+                  .map((c) => {
+                    if (/^※/.test(c)) {
+                      return `<li class="caution-note">${highlightKeywords(c)}</li>`;
+                    }
+                    return `<li class="caution-item">${highlightKeywords(c.replace(/^[-•·]\s*/, ""))}</li>`;
+                  })
+                  .join("")}
               </ul>
             </section>
           `);
         }
 
-        if (sections.length === 0) {
-          return renderSummaryHtml(item.summary);
-        }
-
-        return `<div class="info-sections">${sections.join("")}</div>`;
+        return `<div class="content-sections">${sections.join("")}</div>`;
       }
 
       function renderNotFound(message) {
@@ -725,6 +870,10 @@
         const url = String(item.source_url || item.url || "").trim() || "https://www.youthcenter.go.kr";
         const title = String(item.title || "공식 링크 바로가기").trim();
 
+        const details = item && typeof item.details === "object" && item.details ? item.details : {};
+        const fallback = parseSummaryFallback(item.summary);
+        const subtitle = String(details.overview || "").trim();
+
         document.title = `[#${pno}] ${title} | @poli_pick`;
 
         const prevPno = prevItem ? normalizePostNo(prevItem.post_no) : "";
@@ -741,12 +890,14 @@
             ${expired ? `<div class="expired-banner">마감된 혜택입니다 · 참고용 아카이브 정보입니다.</div>` : ""}
 
             <h1 class="detail-title">${escapeHtml(title)}</h1>
+            ${subtitle && subtitle !== title ? `<p class="detail-subtitle">${escapeHtml(subtitle)}</p>` : ""}
 
-            ${renderDetailsHtml(item)}
+            ${renderHighlightCard(item, details, fallback)}
+            ${renderBodySections(item, details, fallback)}
 
             <div class="posted-row">
               <span>${postedDate ? `게시일 ${escapeHtml(postedDate)}` : "게시일 정보 없음"}</span>
-              <span>${item.end_date ? `마감일 ${escapeHtml(item.end_date)}` : item.deadline ? escapeHtml(item.deadline) : "상시 · 조기마감"}</span>
+              <span>${item.end_date ? `마감일 ${escapeHtml(item.end_date)}` : escapeHtml(details.period || item.deadline || "상시 · 조기마감")}</span>
             </div>
 
             <a
@@ -814,7 +965,6 @@
           }
 
           const currentItem = items[idx];
-          // items is sorted newest-first: idx+1 is older (prev), idx-1 is newer (next)
           const prevItem = idx + 1 < items.length ? items[idx + 1] : null;
           const nextItem = idx - 1 >= 0 ? items[idx - 1] : null;
           renderDetail(currentItem, prevItem, nextItem);
