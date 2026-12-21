@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@poli_pick | 청년 지원금 & 알짜 할인 공식 신청 링크 모음</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>@poli_pick | 청년 지원금 & 알짜 할인 요약 허브</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <style>
@@ -11,10 +11,12 @@
       --bg: #FAF7F2;
       --primary: #1B2A4A;
       --primary-soft: #E8EDF5;
+      --accent: #FF6B35;
+      --accent-soft: #FFF1EA;
       --card: #FFFFFF;
       --text: #1E293B;
       --muted: #64748B;
-      --border: rgba(27, 42, 74, 0.09);
+      --border: rgba(27, 42, 74, 0.1);
       --radius: 16px;
       --policy-bg: #E6F7F4;
       --policy-fg: #0F766E;
@@ -28,6 +30,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -39,42 +45,42 @@
 
     .container {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
-      padding: 28px 16px 48px;
+      padding: 24px 14px 52px;
     }
 
     .header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .avatar {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 12px;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 10px;
       border-radius: 50%;
       background: var(--primary);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.02em;
       box-shadow: 0 8px 20px rgba(27, 42, 74, 0.16);
     }
 
     .handle {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: -0.02em;
     }
 
     .subtitle {
-      margin-top: 6px;
-      font-size: 14px;
+      margin-top: 4px;
+      font-size: 13.5px;
       color: var(--muted);
       font-weight: 500;
     }
@@ -83,7 +89,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .pinned-btn {
@@ -91,13 +97,13 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 4px;
-      padding: 14px 12px;
+      gap: 3px;
+      padding: 13px 10px;
       background: var(--primary);
       color: #FFFFFF;
       text-decoration: none;
       border-radius: var(--radius);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       text-align: center;
       box-shadow: 0 6px 16px rgba(27, 42, 74, 0.14);
@@ -117,10 +123,11 @@
     .controls {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(250, 247, 242, 0.94);
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.95);
       backdrop-filter: blur(8px);
-      padding: 8px 0 14px;
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 0 12px;
       margin-bottom: 6px;
     }
 
@@ -140,11 +147,12 @@
       font-size: 14px;
       font-weight: 500;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .search-input:focus {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(27, 42, 74, 0.08);
     }
 
     .filter-row {
@@ -175,28 +183,39 @@
     .list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .link-card {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      text-decoration: none;
       color: inherit;
-      box-shadow: 0 3px 12px rgba(27, 42, 74, 0.05);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 14px rgba(27, 42, 74, 0.05);
+      scroll-margin-top: 112px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .link-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(27, 42, 74, 0.09);
+    .link-card.is-highlighted {
+      border-color: var(--accent);
+      background: #FFFDFB;
+      box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.18), 0 10px 26px rgba(27, 42, 74, 0.12);
+      animation: highlightPulse 1.4s ease-out 1;
     }
 
-    .link-card:active {
-      transform: scale(0.99);
+    @keyframes highlightPulse {
+      0% {
+        transform: scale(1.015);
+        box-shadow: 0 0 0 8px rgba(255, 107, 53, 0.28), 0 12px 28px rgba(27, 42, 74, 0.16);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.18), 0 10px 26px rgba(27, 42, 74, 0.12);
+      }
     }
 
     .card-top {
@@ -204,13 +223,36 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badges-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .post-no-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .link-card.is-highlighted .post-no-badge {
+      background: var(--accent);
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
@@ -228,30 +270,76 @@
     }
 
     .deadline {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .card-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       color: var(--primary);
-      line-height: 1.42;
+      line-height: 1.4;
       word-break: keep-all;
     }
 
-    .card-meta {
-      margin-top: 8px;
+    .card-summary {
+      background: #F8FAFC;
+      border: 1px solid rgba(27, 42, 74, 0.07);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.55;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .posted-date {
+      font-size: 11.5px;
       color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      flex: 1;
+      max-width: 240px;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .link-card.is-highlighted .cta-btn {
+      background: var(--accent);
     }
 
     .empty-state {
@@ -270,6 +358,23 @@
       font-size: 12px;
       color: var(--muted);
     }
+
+    @media (max-width: 400px) {
+      .container {
+        padding: 18px 12px 44px;
+      }
+      .card-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cta-btn {
+        max-width: none;
+        width: 100%;
+      }
+      .posted-date {
+        text-align: right;
+      }
+    }
   </style>
 </head>
 <body>
@@ -277,7 +382,7 @@
     <header class="header">
       <div class="avatar">P</div>
       <h1 class="handle">@poli_pick</h1>
-      <p class="subtitle">청년 지원금 &amp; 알짜 할인 공식 신청 링크 모음</p>
+      <p class="subtitle">청년 지원금 &amp; 알짜 할인 핵심 요약 · 공식 링크 허브</p>
     </header>
 
     <section class="pinned-grid" aria-label="고정 공식 사이트">
@@ -297,7 +402,7 @@
           id="searchInput"
           class="search-input"
           type="search"
-          placeholder="공고·이벤트 제목 검색..."
+          placeholder="번호(#015) 또는 공고·혜택 키워드 검색..."
           autocomplete="off"
         />
       </div>
@@ -313,7 +418,7 @@
     </section>
 
     <footer class="footer">
-      최신 인스타그램 카드뉴스 업로드 시 자동 업데이트됩니다.
+      인스타그램 DM에서 받은 번호(#001~)로 바로 찾아볼 수 있습니다.
     </footer>
   </main>
 
@@ -326,6 +431,7 @@
       let allLinks = [];
       let currentFilter = "전체";
       let currentQuery = "";
+      let highlightedPostNo = "";
 
       function normalizeCategory(raw) {
         const val = String(raw || "").trim();
@@ -333,6 +439,20 @@
           return "청년정책";
         }
         return "생활·할인";
+      }
+
+      function normalizePostNo(raw) {
+        const digits = String(raw || "").replace(/[^0-9]/g, "");
+        if (!digits) return "";
+        const num = Number(digits);
+        if (!Number.isFinite(num) || num <= 0) return "";
+        return String(num).padStart(3, "0");
+      }
+
+      function parseHashPostNo() {
+        const hash = String(window.location.hash || "").trim();
+        if (!hash || hash === "#") return "";
+        return normalizePostNo(hash.replace(/^#(?:post-)?/i, ""));
       }
 
       function formatDeadline(rawDeadline) {
@@ -367,41 +487,82 @@
 
       function render() {
         const q = currentQuery.trim().toLowerCase();
+        const qDigits = normalizePostNo(q);
         const filtered = allLinks.filter((item) => {
           const cat = normalizeCategory(item.category);
           if (currentFilter !== "전체" && cat !== currentFilter) return false;
-          if (q && !String(item.title || "").toLowerCase().includes(q)) return false;
-          return true;
+          if (!q) return true;
+
+          const pno = normalizePostNo(item.post_no);
+          if (qDigits && pno === qDigits) return true;
+          const haystack = [
+            pno ? `#${pno}` : "",
+            item.title || "",
+            item.summary || "",
+            item.deadline || "",
+            cat,
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
         });
 
         if (!filtered.length) {
-          linkListEl.innerHTML = '<div class="empty-state">조건에 맞는 공고·이벤트 링크가 없습니다.</div>';
+          linkListEl.innerHTML = '<div class="empty-state">조건에 맞는 공고·이벤트가 없습니다.</div>';
           return;
         }
 
         linkListEl.innerHTML = filtered
-          .map((item) => {
+          .map((item, idx) => {
+            const pno = normalizePostNo(item.post_no) || String(allLinks.length - idx).padStart(3, "0");
             const cat = normalizeCategory(item.category);
             const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
             const deadlineText = formatDeadline(item.deadline);
             const postedDate = formatPostedAt(item.posted_at);
-            const url = String(item.url || "").trim() || "https://www.youthcenter.go.kr";
+            const summaryText = String(item.summary || "").trim();
+            const url = String(item.source_url || item.url || "").trim() || "https://www.youthcenter.go.kr";
+            const isHighlighted = highlightedPostNo && highlightedPostNo === pno;
 
             return `
-              <a class="link-card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+              <article id="post-${escapeHtml(pno)}" class="link-card${isHighlighted ? " is-highlighted" : ""}" data-post-no="${escapeHtml(pno)}">
                 <div class="card-top">
-                  <span class="badge ${badgeClass}">${escapeHtml(cat)}</span>
+                  <div class="badges-left">
+                    <span class="post-no-badge">#${escapeHtml(pno)}</span>
+                    <span class="badge ${badgeClass}">${escapeHtml(cat)}</span>
+                  </div>
                   <span class="deadline">${escapeHtml(deadlineText)}</span>
                 </div>
-                <div class="card-title">${escapeHtml(item.title || "공식 링크 바로가기")}</div>
-                <div class="card-meta">
-                  <span>${postedDate ? `게시일 ${escapeHtml(postedDate)}` : ""}</span>
-                  <span>바로가기 ↗</span>
+                <h2 class="card-title">${escapeHtml(item.title || "공식 링크 바로가기")}</h2>
+                ${summaryText ? `<div class="card-summary">${escapeHtml(summaryText)}</div>` : ""}
+                <div class="card-footer">
+                  <span class="posted-date">${postedDate ? `게시 ${escapeHtml(postedDate)}` : ""}</span>
+                  <a class="cta-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">출처 · 신청 바로가기 ↗</a>
                 </div>
-              </a>
+              </article>
             `;
           })
           .join("");
+      }
+
+      function focusHashCard() {
+        const targetNo = parseHashPostNo();
+        if (!targetNo) return;
+
+        highlightedPostNo = targetNo;
+        if (currentFilter !== "전체" || currentQuery !== "") {
+          currentFilter = "전체";
+          currentQuery = "";
+          searchInput.value = "";
+          filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "전체"));
+        }
+        render();
+
+        const targetEl = document.getElementById(`post-${targetNo}`);
+        if (targetEl) {
+          requestAnimationFrame(() => {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        }
       }
 
       filterBtns.forEach((btn) => {
@@ -417,6 +578,8 @@
         render();
       });
 
+      window.addEventListener("hashchange", focusHashCard);
+
       fetch("links.json", { cache: "no-store" })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -424,10 +587,16 @@
         })
         .then((data) => {
           const items = Array.isArray(data) ? data : [];
-          allLinks = items.sort((a, b) =>
-            String(b.posted_at || "").localeCompare(String(a.posted_at || ""))
-          );
+          allLinks = items.sort((a, b) => {
+            const dtCmp = String(b.posted_at || "").localeCompare(String(a.posted_at || ""));
+            if (dtCmp !== 0) return dtCmp;
+            return Number(normalizePostNo(b.post_no) || 0) - Number(normalizePostNo(a.post_no) || 0);
+          });
+          highlightedPostNo = parseHashPostNo();
           render();
+          if (highlightedPostNo) {
+            focusHashCard();
+          }
         })
         .catch(() => {
           linkListEl.innerHTML = '<div class="empty-state">링크 데이터를 불러오지 못했습니다.</div>';
