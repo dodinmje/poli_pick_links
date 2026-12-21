@@ -699,7 +699,16 @@
             continue;
           }
 
-          // 문장 끝에 괄호형 예외/부가 조건이 붙은 경우 본문은 유지하고 '(신청불가)' 등만 분리 가능
+          // 문장 끝에 '(신청 불가)', '(재외국인 신청 불가)' 등 예외 조건이 붙은 경우 보조 텍스트로 분리
+          const trailingNoteMatch = line.match(/^(.+?)\s*(\([^)]*(?:신청\s*불가|제외|충족\s*시)[^)]*\))$/);
+          if (trailingNoteMatch) {
+            const mainPart = trailingNoteMatch[1].replace(/^[-•·]\s*/, "").trim();
+            const notePart = trailingNoteMatch[2].trim();
+            if (mainPart) entries.push({ type: "bullet", text: mainPart });
+            if (notePart) entries.push({ type: "note", text: notePart });
+            continue;
+          }
+
           const cleanBullet = line.replace(/^[-•·]\s*/, "").trim();
           if (cleanBullet) {
             entries.push({ type: "bullet", text: cleanBullet });
