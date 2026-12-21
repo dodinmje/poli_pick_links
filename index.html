@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>@poli_pick | 청년 지원금 & 알짜 할인 요약 허브</title>
+  <title>@poli_pick | 청년 지원금 &amp; 알짜 할인 요약 허브</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   <style>
@@ -17,11 +17,13 @@
       --text: #1E293B;
       --muted: #64748B;
       --border: rgba(27, 42, 74, 0.1);
-      --radius: 16px;
+      --radius: 14px;
       --policy-bg: #E6F7F4;
       --policy-fg: #0F766E;
       --deal-bg: #FFF1E6;
       --deal-fg: #C2410C;
+      --expired-bg: #F1F5F9;
+      --expired-fg: #64748B;
     }
 
     * {
@@ -47,40 +49,40 @@
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      padding: 24px 14px 52px;
+      padding: 20px 14px 48px;
     }
 
     .header {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .avatar {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 10px;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 8px;
       border-radius: 50%;
       background: var(--primary);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
       box-shadow: 0 8px 20px rgba(27, 42, 74, 0.16);
     }
 
     .handle {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--primary);
       letter-spacing: -0.02em;
     }
 
     .subtitle {
-      margin-top: 4px;
-      font-size: 13.5px;
+      margin-top: 3px;
+      font-size: 13px;
       color: var(--muted);
       font-weight: 500;
     }
@@ -89,7 +91,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .pinned-btn {
@@ -97,13 +99,13 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 3px;
-      padding: 13px 10px;
+      gap: 2px;
+      padding: 12px 10px;
       background: var(--primary);
       color: #FFFFFF;
       text-decoration: none;
       border-radius: var(--radius);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
       box-shadow: 0 6px 16px rgba(27, 42, 74, 0.14);
@@ -128,17 +130,17 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       padding: 8px 0 12px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .search-wrap {
       position: relative;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .search-input {
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
       background: var(--card);
@@ -162,7 +164,7 @@
 
     .filter-btn {
       flex: 1;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
@@ -183,21 +185,28 @@
     .list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 8px;
     }
 
     .link-card {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
       color: inherit;
-      box-shadow: 0 4px 14px rgba(27, 42, 74, 0.05);
+      box-shadow: 0 2px 8px rgba(27, 42, 74, 0.04);
       scroll-margin-top: 112px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .link-card.is-expired {
+      background: #F8FAFC;
+      border-color: rgba(100, 116, 139, 0.18);
+    }
+
+    .link-card.is-open {
+      border-color: rgba(27, 42, 74, 0.25);
+      box-shadow: 0 6px 18px rgba(27, 42, 74, 0.08);
     }
 
     .link-card.is-highlighted {
@@ -218,31 +227,41 @@
       }
     }
 
-    .card-top {
+    .accordion-trigger {
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 12px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .badges-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+    .accordion-trigger:active {
+      background: rgba(27, 42, 74, 0.03);
     }
 
     .post-no-badge {
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 3px 7px;
       border-radius: 999px;
       background: var(--primary);
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
+    }
+
+    .link-card.is-expired .post-no-badge {
+      background: var(--muted);
     }
 
     .link-card.is-highlighted .post-no-badge {
@@ -250,11 +269,12 @@
     }
 
     .badge {
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      padding: 4px 9px;
+      padding: 3px 7px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -269,33 +289,93 @@
       color: var(--deal-fg);
     }
 
-    .deadline {
-      font-size: 11.5px;
+    .card-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
       font-weight: 700;
       color: var(--primary);
-      background: var(--primary-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
+      line-height: 1.35;
       white-space: nowrap;
-      max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.4;
+    .link-card.is-expired .card-title {
+      color: #475569;
+    }
+
+    .link-card.is-open .card-title {
+      white-space: normal;
+      overflow: visible;
       word-break: keep-all;
+    }
+
+    .deadline {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deadline.is-expired-badge {
+      background: var(--expired-bg);
+      color: var(--expired-fg);
+    }
+
+    .chevron {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 14px;
+      transition: transform 0.22s ease;
+    }
+
+    .link-card.is-open .chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease;
+    }
+
+    .link-card.is-open .accordion-body {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-body-inner {
+      overflow: hidden;
+    }
+
+    .accordion-content {
+      padding: 0 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid rgba(27, 42, 74, 0.06);
+      padding-top: 10px;
     }
 
     .card-summary {
       background: #F8FAFC;
       border: 1px solid rgba(27, 42, 74, 0.07);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 13.5px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
       color: #334155;
       line-height: 1.55;
       white-space: pre-line;
@@ -307,7 +387,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 2px;
     }
 
     .posted-date {
@@ -322,11 +401,11 @@
       justify-content: center;
       min-height: 40px;
       padding: 9px 16px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--primary);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.01em;
       transition: transform 0.15s ease, background-color 0.15s ease;
@@ -342,18 +421,63 @@
       background: var(--accent);
     }
 
+    .expired-section {
+      margin-top: 18px;
+    }
+
+    .expired-toggle-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px dashed rgba(27, 42, 74, 0.22);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .expired-toggle-btn:active {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .expired-toggle-btn .toggle-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .expired-toggle-btn[aria-expanded="true"] .toggle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .expired-list-wrap {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expired-list-wrap[hidden] {
+      display: none;
+    }
+
     .empty-state {
       text-align: center;
-      padding: 40px 16px;
+      padding: 34px 16px;
       background: var(--card);
       border-radius: var(--radius);
       border: 1px dashed var(--border);
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .footer {
-      margin-top: 28px;
+      margin-top: 26px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
@@ -361,7 +485,11 @@
 
     @media (max-width: 400px) {
       .container {
-        padding: 18px 12px 44px;
+        padding: 16px 12px 40px;
+      }
+      .accordion-trigger {
+        padding: 11px 10px;
+        gap: 5px;
       }
       .card-footer {
         flex-direction: column;
@@ -402,7 +530,7 @@
           id="searchInput"
           class="search-input"
           type="search"
-          placeholder="번호(#015) 또는 공고·혜택 키워드 검색..."
+          placeholder="번호(#011) 또는 공고·혜택 키워드 검색..."
           autocomplete="off"
         />
       </div>
@@ -417,6 +545,20 @@
       <div class="empty-state">링크 목록을 불러오는 중입니다...</div>
     </section>
 
+    <section id="expiredSection" class="expired-section" hidden>
+      <button
+        id="expiredToggleBtn"
+        class="expired-toggle-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="expiredList"
+      >
+        <span id="expiredToggleLabel">마감된 혜택 보기 (0건)</span>
+        <span class="toggle-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <div id="expiredList" class="expired-list-wrap" hidden></div>
+    </section>
+
     <footer class="footer">
       인스타그램 DM에서 받은 번호(#001~)로 바로 찾아볼 수 있습니다.
     </footer>
@@ -425,6 +567,10 @@
   <script>
     (function () {
       const linkListEl = document.getElementById("linkList");
+      const expiredSectionEl = document.getElementById("expiredSection");
+      const expiredToggleBtn = document.getElementById("expiredToggleBtn");
+      const expiredToggleLabel = document.getElementById("expiredToggleLabel");
+      const expiredListEl = document.getElementById("expiredList");
       const searchInput = document.getElementById("searchInput");
       const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
 
@@ -432,6 +578,8 @@
       let currentFilter = "전체";
       let currentQuery = "";
       let highlightedPostNo = "";
+      let expandedPostNo = "";
+      let showExpired = false;
 
       function normalizeCategory(raw) {
         const val = String(raw || "").trim();
@@ -455,18 +603,62 @@
         return normalizePostNo(hash.replace(/^#(?:post-)?/i, ""));
       }
 
-      function formatDeadline(rawDeadline) {
+      function parseDeadlineEndDate(rawDeadline, rawPostedAt) {
+        const d = String(rawDeadline || "").trim();
+        if (!d) return null;
+
+        const now = new Date();
+        const postedYearMatch = String(rawPostedAt || "").match(/^(\d{4})/);
+        let fallbackYear = postedYearMatch ? Number(postedYearMatch[1]) : now.getFullYear();
+
+        const fullMatches = [...d.matchAll(/(\d{4})[.\-/년]\s*(\d{1,2})[.\-/월]\s*(\d{1,2})/g)];
+        if (fullMatches.length > 0) {
+          const last = fullMatches[fullMatches.length - 1];
+          const y = Number(last[1]);
+          const m = Number(last[2]);
+          const day = Number(last[3]);
+          fallbackYear = y;
+          // Check if there is a trailing month.day after the last full date (e.g., "2026.12.10 ~ 12.31")
+          const afterIndex = (last.index || 0) + last[0].length;
+          const tail = d.slice(afterIndex);
+          const tailMd = [...tail.matchAll(/(\d{1,2})\s*(?:[.\-/]|월\s*)\s*(\d{1,2})\s*일?/g)];
+          if (tailMd.length > 0) {
+            const tLast = tailMd[tailMd.length - 1];
+            return new Date(fallbackYear, Number(tLast[1]) - 1, Number(tLast[2]));
+          }
+          return new Date(y, m - 1, day);
+        }
+
+        const mdMatches = [...d.matchAll(/(\d{1,2})\s*(?:[.\-/]|월\s*)\s*(\d{1,2})\s*일?/g)];
+        if (mdMatches.length > 0) {
+          const last = mdMatches[mdMatches.length - 1];
+          return new Date(fallbackYear, Number(last[1]) - 1, Number(last[2]));
+        }
+
+        return null;
+      }
+
+      function isItemExpired(item) {
+        const endDate = parseDeadlineEndDate(item.deadline, item.posted_at);
+        if (!endDate || Number.isNaN(endDate.getTime())) return false;
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        return endDate < today;
+      }
+
+      function formatDeadline(rawDeadline, rawPostedAt, expired) {
         const d = String(rawDeadline || "").trim();
         if (!d) return "상시·조기마감";
-        const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-        if (m) {
-          const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        const endDate = parseDeadlineEndDate(d, rawPostedAt);
+        if (endDate && !Number.isNaN(endDate.getTime())) {
           const now = new Date();
           const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          const diffDays = Math.round((target - today) / 86400000);
-          if (diffDays > 0) return `D-${diffDays} (${m[2]}.${m[3]})`;
-          if (diffDays === 0) return `D-DAY (${m[2]}.${m[3]})`;
-          return `마감 (${m[2]}.${m[3]})`;
+          const diffDays = Math.round((endDate - today) / 86400000);
+          const mm = String(endDate.getMonth() + 1).padStart(2, "0");
+          const dd = String(endDate.getDate()).padStart(2, "0");
+          if (expired || diffDays < 0) return `마감 (${mm}.${dd})`;
+          if (diffDays === 0) return `D-DAY (${mm}.${dd})`;
+          return `D-${diffDays} (${mm}.${dd})`;
         }
         return d;
       }
@@ -485,63 +677,135 @@
           .replace(/'/g, "&#39;");
       }
 
-      function render() {
-        const q = currentQuery.trim().toLowerCase();
-        const qDigits = normalizePostNo(q);
-        const filtered = allLinks.filter((item) => {
-          const cat = normalizeCategory(item.category);
-          if (currentFilter !== "전체" && cat !== currentFilter) return false;
-          if (!q) return true;
+      function renderCardHtml(item, expired) {
+        const pno = normalizePostNo(item.post_no);
+        const cat = normalizeCategory(item.category);
+        const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
+        const deadlineText = formatDeadline(item.deadline, item.posted_at, expired);
+        const postedDate = formatPostedAt(item.posted_at);
+        const summaryText = String(item.summary || "").trim();
+        const url = String(item.source_url || item.url || "").trim() || "https://www.youthcenter.go.kr";
+        const isOpen = expandedPostNo === pno;
+        const isHighlighted = highlightedPostNo && highlightedPostNo === pno;
 
-          const pno = normalizePostNo(item.post_no);
-          if (qDigits && pno === qDigits) return true;
-          const haystack = [
-            pno ? `#${pno}` : "",
-            item.title || "",
-            item.summary || "",
-            item.deadline || "",
-            cat,
-          ]
-            .join(" ")
-            .toLowerCase();
-          return haystack.includes(q);
+        const cardClasses = [
+          "link-card",
+          expired ? "is-expired" : "",
+          isOpen ? "is-open" : "",
+          isHighlighted ? "is-highlighted" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        return `
+          <article id="post-${escapeHtml(pno)}" class="${cardClasses}" data-post-no="${escapeHtml(pno)}">
+            <button
+              type="button"
+              class="accordion-trigger"
+              aria-expanded="${isOpen ? "true" : "false"}"
+              aria-controls="panel-${escapeHtml(pno)}"
+            >
+              <span class="post-no-badge">#${escapeHtml(pno)}</span>
+              <span class="badge ${badgeClass}">${escapeHtml(cat)}</span>
+              <span class="card-title">${escapeHtml(item.title || "공식 링크 바로가기")}</span>
+              <span class="deadline${expired ? " is-expired-badge" : ""}">${escapeHtml(deadlineText)}</span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div id="panel-${escapeHtml(pno)}" class="accordion-body">
+              <div class="accordion-body-inner">
+                <div class="accordion-content">
+                  ${summaryText ? `<div class="card-summary">${escapeHtml(summaryText)}</div>` : ""}
+                  <div class="card-footer">
+                    <span class="posted-date">${postedDate ? `게시 ${escapeHtml(postedDate)}` : ""}</span>
+                    <a class="cta-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">출처 · 신청 바로가기 ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function matchesFilterAndQuery(item) {
+        const cat = normalizeCategory(item.category);
+        if (currentFilter !== "전체" && cat !== currentFilter) return false;
+        const q = currentQuery.trim().toLowerCase();
+        if (!q) return true;
+
+        const qDigits = normalizePostNo(q);
+        const pno = normalizePostNo(item.post_no);
+        if (qDigits && pno === qDigits) return true;
+
+        const haystack = [
+          pno ? `#${pno}` : "",
+          item.title || "",
+          item.summary || "",
+          item.deadline || "",
+          cat,
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      }
+
+      function syncAccordionStates() {
+        document.querySelectorAll(".link-card[data-post-no]").forEach((card) => {
+          const pno = card.dataset.postNo || "";
+          const open = pno === expandedPostNo;
+          card.classList.toggle("is-open", open);
+          const trigger = card.querySelector(".accordion-trigger");
+          if (trigger) {
+            trigger.setAttribute("aria-expanded", open ? "true" : "false");
+          }
+        });
+      }
+
+      function bindAccordionEvents(container) {
+        container.querySelectorAll(".accordion-trigger").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const card = btn.closest(".link-card");
+            if (!card) return;
+            const pno = card.dataset.postNo || "";
+            expandedPostNo = expandedPostNo === pno ? "" : pno;
+            syncAccordionStates();
+          });
+        });
+      }
+
+      function render() {
+        const filtered = allLinks.filter(matchesFilterAndQuery);
+        const activeItems = [];
+        const expiredItems = [];
+
+        filtered.forEach((item) => {
+          if (isItemExpired(item)) {
+            expiredItems.push(item);
+          } else {
+            activeItems.push(item);
+          }
         });
 
-        if (!filtered.length) {
-          linkListEl.innerHTML = '<div class="empty-state">조건에 맞는 공고·이벤트가 없습니다.</div>';
-          return;
+        if (activeItems.length > 0) {
+          linkListEl.innerHTML = activeItems.map((item) => renderCardHtml(item, false)).join("");
+          bindAccordionEvents(linkListEl);
+        } else {
+          linkListEl.innerHTML = '<div class="empty-state">현재 신청 가능한 혜택 중 조건에 맞는 항목이 없습니다.</div>';
         }
 
-        linkListEl.innerHTML = filtered
-          .map((item, idx) => {
-            const pno = normalizePostNo(item.post_no) || String(allLinks.length - idx).padStart(3, "0");
-            const cat = normalizeCategory(item.category);
-            const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
-            const deadlineText = formatDeadline(item.deadline);
-            const postedDate = formatPostedAt(item.posted_at);
-            const summaryText = String(item.summary || "").trim();
-            const url = String(item.source_url || item.url || "").trim() || "https://www.youthcenter.go.kr";
-            const isHighlighted = highlightedPostNo && highlightedPostNo === pno;
+        if (expiredItems.length > 0) {
+          expiredSectionEl.hidden = false;
+          const autoExpandForSearch = Boolean(currentQuery.trim()) && activeItems.length === 0;
+          const effectiveShowExpired = showExpired || autoExpandForSearch;
 
-            return `
-              <article id="post-${escapeHtml(pno)}" class="link-card${isHighlighted ? " is-highlighted" : ""}" data-post-no="${escapeHtml(pno)}">
-                <div class="card-top">
-                  <div class="badges-left">
-                    <span class="post-no-badge">#${escapeHtml(pno)}</span>
-                    <span class="badge ${badgeClass}">${escapeHtml(cat)}</span>
-                  </div>
-                  <span class="deadline">${escapeHtml(deadlineText)}</span>
-                </div>
-                <h2 class="card-title">${escapeHtml(item.title || "공식 링크 바로가기")}</h2>
-                ${summaryText ? `<div class="card-summary">${escapeHtml(summaryText)}</div>` : ""}
-                <div class="card-footer">
-                  <span class="posted-date">${postedDate ? `게시 ${escapeHtml(postedDate)}` : ""}</span>
-                  <a class="cta-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">출처 · 신청 바로가기 ↗</a>
-                </div>
-              </article>
-            `;
-          })
-          .join("");
+          expiredToggleLabel.textContent = `마감된 혜택 보기 (${expiredItems.length}건)`;
+          expiredToggleBtn.setAttribute("aria-expanded", effectiveShowExpired ? "true" : "false");
+          expiredListEl.hidden = !effectiveShowExpired;
+          expiredListEl.innerHTML = expiredItems.map((item) => renderCardHtml(item, true)).join("");
+          bindAccordionEvents(expiredListEl);
+        } else {
+          expiredSectionEl.hidden = true;
+          expiredListEl.innerHTML = "";
+        }
       }
 
       function focusHashCard() {
@@ -549,12 +813,20 @@
         if (!targetNo) return;
 
         highlightedPostNo = targetNo;
+        expandedPostNo = targetNo;
+
         if (currentFilter !== "전체" || currentQuery !== "") {
           currentFilter = "전체";
           currentQuery = "";
           searchInput.value = "";
           filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "전체"));
         }
+
+        const matchedItem = allLinks.find((item) => normalizePostNo(item.post_no) === targetNo);
+        if (matchedItem && isItemExpired(matchedItem)) {
+          showExpired = true;
+        }
+
         render();
 
         const targetEl = document.getElementById(`post-${targetNo}`);
@@ -564,6 +836,11 @@
           });
         }
       }
+
+      expiredToggleBtn.addEventListener("click", () => {
+        showExpired = !showExpired;
+        render();
+      });
 
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -592,10 +869,12 @@
             if (dtCmp !== 0) return dtCmp;
             return Number(normalizePostNo(b.post_no) || 0) - Number(normalizePostNo(a.post_no) || 0);
           });
-          highlightedPostNo = parseHashPostNo();
-          render();
-          if (highlightedPostNo) {
+
+          const hashNo = parseHashPostNo();
+          if (hashNo) {
             focusHashCard();
+          } else {
+            render();
           }
         })
         .catch(() => {

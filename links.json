@@ -1,7 +1,12 @@
 [
   {
-    "post_no": "015",
+    "post_no": "011",
+    "plcy_no": "GOV_025db8567d47",
     "media_id": "18114020684338070",
+    "media_ids": [
+      "18004458057045110",
+      "18114020684338070"
+    ],
     "title": "12월 디지털 온누리상품권 최대 17만원 할인",
     "category": "생활·할인",
     "deadline": "2026.12.10 ~ 12.31 마감",
@@ -11,19 +16,13 @@
     "posted_at": "2026-12-21 18:00:51"
   },
   {
-    "post_no": "014",
-    "media_id": "18004458057045110",
-    "title": "12월 디지털 온누리상품권 최대 17만원 할인",
-    "category": "생활·할인",
-    "deadline": "2026.12.10 ~ 12.31 마감",
-    "summary": "대상: 디지털 온누리상품권 이용 국민 누구나\n혜택: 최대 17만원 할인\n신청: 디지털온누리 앱 설치·본인 인증",
-    "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792846",
-    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792846",
-    "posted_at": "2026-12-21 08:00:56"
-  },
-  {
-    "post_no": "013",
+    "post_no": "010",
+    "plcy_no": "COUPON_80dc161aff3f",
     "media_id": "18128367020473388",
+    "media_ids": [
+      "18087083567741826",
+      "18128367020473388"
+    ],
     "title": "카카오페이 마트위크 2,000원 즉시 할인",
     "category": "생활·할인",
     "deadline": "2026.12.15(화) ~ 2026.12.21(월)",
@@ -33,19 +32,14 @@
     "posted_at": "2026-12-20 18:00:50"
   },
   {
-    "post_no": "012",
-    "media_id": "18087083567741826",
-    "title": "카카오페이 마트위크 2,000원 즉시 할인",
-    "category": "생활·할인",
-    "deadline": "2026.12.15(화) ~ 2026.12.21(월)",
-    "summary": "대상: 카카오페이머니·포인트 오프라인 결제 고객\n혜택: 1만원 이상 결제 시 2,000원 즉시 할인\n신청: 카카오페이 이벤트 페이지에서 쿠폰 받기 후 현장 결제",
-    "source_url": "https://gauntlet.kakaopay.com/promotion/ofm_brandpick_2612",
-    "url": "https://gauntlet.kakaopay.com/promotion/ofm_brandpick_2612",
-    "posted_at": "2026-12-20 08:00:58"
-  },
-  {
-    "post_no": "011",
+    "post_no": "009",
+    "plcy_no": "COUPON_4ed199ac44ff",
     "media_id": "17882214693572278",
+    "media_ids": [
+      "18137578918666191",
+      "17915836632306763",
+      "17882214693572278"
+    ],
     "title": "버거킹 와퍼 단품 4,900원 행사",
     "category": "생활·할인",
     "deadline": "~ 2026.12.20(일) 마감",
@@ -55,30 +49,12 @@
     "posted_at": "2026-12-19 18:01:10"
   },
   {
-    "post_no": "010",
-    "media_id": "17915836632306763",
-    "title": "버거킹 와퍼 단품 4,900원 행사",
-    "category": "생활·할인",
-    "deadline": "~ 2026.12.20(일) 마감",
-    "summary": "대상: 전국 버거킹 행사 매장 방문 고객 (일부 제외)\n혜택: 와퍼·불고기와퍼 각 4,900원\n신청: 버거킹 홈페이지에서 행사 매장 확인",
-    "source_url": "https://www.instagram.com/p/Dg6OSTfCdpT/",
-    "url": "https://www.instagram.com/p/Dg6OSTfCdpT/",
-    "posted_at": "2026-12-19 12:03:16"
-  },
-  {
-    "post_no": "009",
-    "media_id": "18137578918666191",
-    "title": "버거킹 와퍼 단품 4,900원 행사",
-    "category": "생활·할인",
-    "deadline": "~ 2026.12.20(일) 마감",
-    "summary": "대상: 전국 버거킹 행사 매장 방문 고객 (일부 제외)\n혜택: 와퍼·불고기와퍼 각 4,900원\n신청: 버거킹 홈페이지에서 행사 매장 확인",
-    "source_url": "https://www.instagram.com/p/Dg6OSTfCdpT/",
-    "url": "https://www.instagram.com/p/Dg6OSTfCdpT/",
-    "posted_at": "2026-12-19 11:58:33"
-  },
-  {
     "post_no": "008",
+    "plcy_no": "COUPON_cf8d87b0173f",
     "media_id": "18151914280595194",
+    "media_ids": [
+      "18151914280595194"
+    ],
     "title": "맘스터치 싸이버거+불고기버거 6,900원",
     "category": "생활·할인",
     "deadline": "~ 2026.12.18(금) 마감",
@@ -89,7 +65,11 @@
   },
   {
     "post_no": "007",
+    "plcy_no": "COUPON_28462f5f9d13",
     "media_id": "17930703906200688",
+    "media_ids": [
+      "17930703906200688"
+    ],
     "title": "배민, 27일까지 다회용기 주문 7000원 할인…광명",
     "category": "생활·할인",
     "deadline": "광명시 한정",
@@ -100,7 +80,11 @@
   },
   {
     "post_no": "006",
+    "plcy_no": "GOV_eb5b2225d066",
     "media_id": "18125292436962653",
+    "media_ids": [
+      "18125292436962653"
+    ],
     "title": "[12.20. 마감] 치킨·피자·커피 360명! 행정안전부 × 다음 사회연대경....",
     "category": "생활·할인",
     "deadline": "전국 대상 · 12월 20일까지",
@@ -111,7 +95,11 @@
   },
   {
     "post_no": "005",
+    "plcy_no": "GOV_561a6225678d",
     "media_id": "18142561762658452",
+    "media_ids": [
+      "18142561762658452"
+    ],
     "title": "다이소·배민·커피 기프티콘 260명 추첨, 12/17까지 국민연금 퀴즈 설....",
     "category": "생활·할인",
     "deadline": "전국 대상 · 12월 17일까지",
@@ -122,7 +110,11 @@
   },
   {
     "post_no": "004",
+    "plcy_no": "20261031005400214661",
     "media_id": "18092718461291961",
+    "media_ids": [
+      "18092718461291961"
+    ],
     "title": "경기 컬처패스",
     "category": "청년정책",
     "deadline": "경기도 · 선착순 지급",
@@ -133,7 +125,11 @@
   },
   {
     "post_no": "003",
+    "plcy_no": "20261031005400214655",
     "media_id": "17961291828298090",
+    "media_ids": [
+      "17961291828298090"
+    ],
     "title": "청년 노동자 통장 운영",
     "category": "청년정책",
     "deadline": "경기도 · 연중 모집 확인",
@@ -144,7 +140,11 @@
   },
   {
     "post_no": "002",
+    "plcy_no": "COUPON_b1eaca22ec64",
     "media_id": "18442578427179647",
+    "media_ids": [
+      "18442578427179647"
+    ],
     "title": "[G마켓] 갤럭시 자급제폰 라이브 13일 19시 선착순 신세계5만원 추가증정 및 3만원 히든쿠폰+2만원 장바구니 할인쿠폰 행사",
     "category": "생활·할인",
     "deadline": "진행중",
@@ -155,7 +155,11 @@
   },
   {
     "post_no": "001",
+    "plcy_no": "COUPON_4199D444FE93",
     "media_id": "manual_backfill",
+    "media_ids": [
+      "manual_backfill"
+    ],
     "title": "뚜레쥬르, 크리스마스 케이크 특수 잡는다…사전예약 최대 30% 할인",
     "category": "생활·할인",
     "deadline": "2026-12-16",
