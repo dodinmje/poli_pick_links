@@ -69,7 +69,7 @@
 
     .header {
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .avatar {
@@ -102,41 +102,6 @@
       font-weight: 500;
     }
 
-    .pinned-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .pinned-btn {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 2px;
-      padding: 12px 10px;
-      background: var(--primary);
-      color: #FFFFFF;
-      text-decoration: none;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(27, 42, 74, 0.14);
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .pinned-btn span.sub {
-      font-size: 11px;
-      font-weight: 500;
-      opacity: 0.82;
-    }
-
-    .pinned-btn:active {
-      transform: scale(0.98);
-    }
-
     .controls {
       position: sticky;
       top: 0;
@@ -144,7 +109,7 @@
       background: rgba(250, 247, 242, 0.95);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      padding: 8px 0 12px;
+      padding: 6px 0 12px;
       margin-bottom: 4px;
     }
 
@@ -315,51 +280,6 @@
       line-height: 1;
     }
 
-    .expired-section {
-      margin-top: 18px;
-    }
-
-    .expired-toggle-btn {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: var(--radius);
-      border: 1px dashed rgba(27, 42, 74, 0.22);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .expired-toggle-btn:active {
-      background: rgba(255, 255, 255, 0.95);
-    }
-
-    .expired-toggle-btn .toggle-chevron {
-      transition: transform 0.2s ease;
-    }
-
-    .expired-toggle-btn[aria-expanded="true"] .toggle-chevron {
-      transform: rotate(180deg);
-    }
-
-    .expired-list-wrap {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .expired-list-wrap[hidden] {
-      display: none;
-    }
-
     .empty-state {
       text-align: center;
       padding: 34px 16px;
@@ -396,17 +316,6 @@
       <p class="subtitle">청년 지원금 &amp; 알짜 할인 핵심 요약 · 공식 링크 허브</p>
     </header>
 
-    <section class="pinned-grid" aria-label="고정 공식 사이트">
-      <a class="pinned-btn" href="https://www.youthcenter.go.kr" target="_blank" rel="noopener noreferrer">
-        <span>온통청년 공식 홈페이지</span>
-        <span class="sub">청년정책 통합검색</span>
-      </a>
-      <a class="pinned-btn" href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener noreferrer">
-        <span>보조금24 바로가기</span>
-        <span class="sub">정부24 맞춤 혜택</span>
-      </a>
-    </section>
-
     <section class="controls" aria-label="검색 및 필터">
       <div class="search-wrap">
         <input
@@ -428,20 +337,6 @@
       <div class="empty-state">링크 목록을 불러오는 중입니다...</div>
     </section>
 
-    <section id="expiredSection" class="expired-section" hidden>
-      <button
-        id="expiredToggleBtn"
-        class="expired-toggle-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="expiredList"
-      >
-        <span id="expiredToggleLabel">마감된 혜택 보기 (0건)</span>
-        <span class="toggle-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div id="expiredList" class="expired-list-wrap" hidden></div>
-    </section>
-
     <footer class="footer">
       인스타그램 DM에서 받은 번호(#001~)로 바로 찾아볼 수 있습니다.
     </footer>
@@ -450,17 +345,12 @@
   <script>
     (function () {
       const linkListEl = document.getElementById("linkList");
-      const expiredSectionEl = document.getElementById("expiredSection");
-      const expiredToggleBtn = document.getElementById("expiredToggleBtn");
-      const expiredToggleLabel = document.getElementById("expiredToggleLabel");
-      const expiredListEl = document.getElementById("expiredList");
       const searchInput = document.getElementById("searchInput");
       const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
 
       let allLinks = [];
       let currentFilter = "전체";
       let currentQuery = "";
-      let showExpired = false;
 
       function normalizeCategory(raw) {
         const val = String(raw || "").trim();
@@ -527,29 +417,54 @@
         return null;
       }
 
-      function isItemExpired(item) {
-        const endDate = parseDeadlineEndDate(item.deadline, item.posted_at);
-        if (!endDate || Number.isNaN(endDate.getTime())) return false;
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        return endDate < today;
+      function getKstTodayIso() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Seoul",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          }).format(new Date());
+        } catch (e) {
+          const now = new Date();
+          const kst = new Date(now.getTime() + 9 * 3600000);
+          return kst.toISOString().slice(0, 10);
+        }
       }
 
-      function formatDeadline(rawDeadline, rawPostedAt, expired) {
-        const d = String(rawDeadline || "").trim();
-        if (!d) return "상시·조기마감";
-        const endDate = parseDeadlineEndDate(d, rawPostedAt);
+      function parseIsoDate(raw) {
+        const m = String(raw || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return null;
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      }
+
+      function isItemExpired(item) {
+        if (item.expired === true) return true;
+        const todayIso = getKstTodayIso();
+        const endIso = String(item.end_date || "").trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(endIso)) {
+          return endIso < todayIso;
+        }
+        const endDate = parseDeadlineEndDate(item.deadline, item.posted_at);
+        if (!endDate || Number.isNaN(endDate.getTime())) return false;
+        const todayDate = parseIsoDate(todayIso);
+        return todayDate ? endDate < todayDate : false;
+      }
+
+      function formatDeadline(item, expired) {
+        const endIso = String(item.end_date || "").trim();
+        const d = String(item.deadline || "").trim();
+        const endDate = parseIsoDate(endIso) || parseDeadlineEndDate(d, item.posted_at);
         if (endDate && !Number.isNaN(endDate.getTime())) {
-          const now = new Date();
-          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          const diffDays = Math.round((endDate - today) / 86400000);
+          const todayDate = parseIsoDate(getKstTodayIso());
+          const diffDays = todayDate ? Math.round((endDate - todayDate) / 86400000) : 0;
           const mm = String(endDate.getMonth() + 1).padStart(2, "0");
           const dd = String(endDate.getDate()).padStart(2, "0");
           if (expired || diffDays < 0) return `마감 (${mm}.${dd})`;
           if (diffDays === 0) return `D-DAY (${mm}.${dd})`;
           return `D-${diffDays} (${mm}.${dd})`;
         }
-        return d;
+        return d || "상시·조기마감";
       }
 
       function escapeHtml(str) {
@@ -565,7 +480,7 @@
         const pno = normalizePostNo(item.post_no);
         const cat = normalizeCategory(item.category);
         const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
-        const deadlineText = formatDeadline(item.deadline, item.posted_at, expired);
+        const deadlineText = formatDeadline(item, expired);
 
         const cardClasses = [
           "link-card",
@@ -613,43 +528,14 @@
       }
 
       function render() {
-        const filtered = allLinks.filter(matchesFilterAndQuery);
-        const activeItems = [];
-        const expiredItems = [];
-
-        filtered.forEach((item) => {
-          if (isItemExpired(item)) {
-            expiredItems.push(item);
-          } else {
-            activeItems.push(item);
-          }
-        });
+        const activeItems = allLinks.filter((item) => !isItemExpired(item) && matchesFilterAndQuery(item));
 
         if (activeItems.length > 0) {
           linkListEl.innerHTML = activeItems.map((item) => renderCardHtml(item, false)).join("");
         } else {
           linkListEl.innerHTML = '<div class="empty-state">현재 신청 가능한 혜택 중 조건에 맞는 항목이 없습니다.</div>';
         }
-
-        if (expiredItems.length > 0) {
-          expiredSectionEl.hidden = false;
-          const autoExpandForSearch = Boolean(currentQuery.trim()) && activeItems.length === 0;
-          const effectiveShowExpired = showExpired || autoExpandForSearch;
-
-          expiredToggleLabel.textContent = `마감된 혜택 보기 (${expiredItems.length}건)`;
-          expiredToggleBtn.setAttribute("aria-expanded", effectiveShowExpired ? "true" : "false");
-          expiredListEl.hidden = !effectiveShowExpired;
-          expiredListEl.innerHTML = expiredItems.map((item) => renderCardHtml(item, true)).join("");
-        } else {
-          expiredSectionEl.hidden = true;
-          expiredListEl.innerHTML = "";
-        }
       }
-
-      expiredToggleBtn.addEventListener("click", () => {
-        showExpired = !showExpired;
-        render();
-      });
 
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {

@@ -158,6 +158,122 @@
       margin-bottom: 16px;
     }
 
+    .expired-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      background: #F1F5F9;
+      border: 1px solid rgba(100, 116, 139, 0.22);
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .info-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .info-card {
+      background: #F8FAFC;
+      border: 1px solid rgba(27, 42, 74, 0.08);
+      border-radius: 13px;
+      padding: 13px 14px;
+    }
+
+    .info-card.is-caution {
+      background: #FFFBEB;
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .info-card-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .info-card.is-caution .info-card-title {
+      color: #B45309;
+    }
+
+    .info-card-body {
+      font-size: 14px;
+      line-height: 1.58;
+      color: #1E293B;
+      word-break: keep-all;
+      white-space: pre-line;
+      font-weight: 500;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      line-height: 1.52;
+      color: #1E293B;
+      word-break: keep-all;
+      font-weight: 500;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .caution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .caution-item {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: #78350F;
+      word-break: keep-all;
+      font-weight: 500;
+    }
+
+    .caution-item::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      color: #D97706;
+      font-weight: 800;
+    }
+
     .summary-card {
       background: #F8FAFC;
       border: 1px solid rgba(27, 42, 74, 0.08);
@@ -417,29 +533,54 @@
         return null;
       }
 
-      function isItemExpired(item) {
-        const endDate = parseDeadlineEndDate(item.deadline, item.posted_at);
-        if (!endDate || Number.isNaN(endDate.getTime())) return false;
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        return endDate < today;
+      function getKstTodayIso() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Seoul",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          }).format(new Date());
+        } catch (e) {
+          const now = new Date();
+          const kst = new Date(now.getTime() + 9 * 3600000);
+          return kst.toISOString().slice(0, 10);
+        }
       }
 
-      function formatDeadline(rawDeadline, rawPostedAt, expired) {
-        const d = String(rawDeadline || "").trim();
-        if (!d) return "상시·조기마감";
-        const endDate = parseDeadlineEndDate(d, rawPostedAt);
+      function parseIsoDate(raw) {
+        const m = String(raw || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return null;
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      }
+
+      function isItemExpired(item) {
+        if (item.expired === true) return true;
+        const todayIso = getKstTodayIso();
+        const endIso = String(item.end_date || "").trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(endIso)) {
+          return endIso < todayIso;
+        }
+        const endDate = parseDeadlineEndDate(item.deadline, item.posted_at);
+        if (!endDate || Number.isNaN(endDate.getTime())) return false;
+        const todayDate = parseIsoDate(todayIso);
+        return todayDate ? endDate < todayDate : false;
+      }
+
+      function formatDeadline(item, expired) {
+        const endIso = String(item.end_date || "").trim();
+        const d = String(item.deadline || "").trim();
+        const endDate = parseIsoDate(endIso) || parseDeadlineEndDate(d, item.posted_at);
         if (endDate && !Number.isNaN(endDate.getTime())) {
-          const now = new Date();
-          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          const diffDays = Math.round((endDate - today) / 86400000);
+          const todayDate = parseIsoDate(getKstTodayIso());
+          const diffDays = todayDate ? Math.round((endDate - todayDate) / 86400000) : 0;
           const mm = String(endDate.getMonth() + 1).padStart(2, "0");
           const dd = String(endDate.getDate()).padStart(2, "0");
           if (expired || diffDays < 0) return `마감 (${mm}.${dd})`;
           if (diffDays === 0) return `D-DAY (${mm}.${dd})`;
           return `D-${diffDays} (${mm}.${dd})`;
         }
-        return d;
+        return d || "상시·조기마감";
       }
 
       function formatPostedAt(rawPosted) {
@@ -477,6 +618,94 @@
         return `<div class="summary-card">${rows.join("")}</div>`;
       }
 
+      function renderDetailsHtml(item) {
+        const details = item && typeof item.details === "object" && item.details ? item.details : null;
+        if (!details) {
+          return renderSummaryHtml(item.summary);
+        }
+
+        const sections = [];
+
+        if (String(details.overview || "").trim()) {
+          sections.push(`
+            <section class="info-card">
+              <h2 class="info-card-title">한눈에 보기</h2>
+              <div class="info-card-body">${escapeHtml(details.overview)}</div>
+            </section>
+          `);
+        }
+
+        if (String(details.target || "").trim()) {
+          sections.push(`
+            <section class="info-card">
+              <h2 class="info-card-title">지원 대상 · 참여 조건</h2>
+              <div class="info-card-body">${escapeHtml(details.target)}</div>
+            </section>
+          `);
+        }
+
+        if (String(details.benefit || "").trim()) {
+          sections.push(`
+            <section class="info-card">
+              <h2 class="info-card-title">혜택 내용 · 금액</h2>
+              <div class="info-card-body">${escapeHtml(details.benefit)}</div>
+            </section>
+          `);
+        }
+
+        if (String(details.period || "").trim()) {
+          sections.push(`
+            <section class="info-card">
+              <h2 class="info-card-title">신청 · 행사 기간</h2>
+              <div class="info-card-body">${escapeHtml(details.period)}</div>
+            </section>
+          `);
+        }
+
+        const steps = Array.isArray(details.how_to_apply)
+          ? details.how_to_apply.map((s) => String(s || "").trim()).filter(Boolean)
+          : [];
+        if (steps.length > 0) {
+          sections.push(`
+            <section class="info-card">
+              <h2 class="info-card-title">신청 · 참여 방법</h2>
+              <ol class="step-list">
+                ${steps
+                  .map(
+                    (step, i) => `
+                  <li class="step-item">
+                    <span class="step-num">${i + 1}</span>
+                    <span>${escapeHtml(step)}</span>
+                  </li>
+                `
+                  )
+                  .join("")}
+              </ol>
+            </section>
+          `);
+        }
+
+        const cautions = Array.isArray(details.cautions)
+          ? details.cautions.map((c) => String(c || "").trim()).filter(Boolean)
+          : [];
+        if (cautions.length > 0) {
+          sections.push(`
+            <section class="info-card is-caution">
+              <h2 class="info-card-title">주의사항 · 확인 포인트</h2>
+              <ul class="caution-list">
+                ${cautions.map((c) => `<li class="caution-item">${escapeHtml(c)}</li>`).join("")}
+              </ul>
+            </section>
+          `);
+        }
+
+        if (sections.length === 0) {
+          return renderSummaryHtml(item.summary);
+        }
+
+        return `<div class="info-sections">${sections.join("")}</div>`;
+      }
+
       function renderNotFound(message) {
         detailRoot.innerHTML = `
           <div class="empty-state">
@@ -491,7 +720,7 @@
         const cat = normalizeCategory(item.category);
         const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
         const expired = isItemExpired(item);
-        const deadlineText = formatDeadline(item.deadline, item.posted_at, expired);
+        const deadlineText = formatDeadline(item, expired);
         const postedDate = formatPostedAt(item.posted_at);
         const url = String(item.source_url || item.url || "").trim() || "https://www.youthcenter.go.kr";
         const title = String(item.title || "공식 링크 바로가기").trim();
@@ -509,13 +738,15 @@
               <span class="deadline${expired ? " is-expired-badge" : ""}">${escapeHtml(deadlineText)}</span>
             </div>
 
+            ${expired ? `<div class="expired-banner">마감된 혜택입니다 · 참고용 아카이브 정보입니다.</div>` : ""}
+
             <h1 class="detail-title">${escapeHtml(title)}</h1>
 
-            ${renderSummaryHtml(item.summary)}
+            ${renderDetailsHtml(item)}
 
             <div class="posted-row">
               <span>${postedDate ? `게시일 ${escapeHtml(postedDate)}` : "게시일 정보 없음"}</span>
-              <span>${item.deadline ? escapeHtml(item.deadline) : "상시 · 조기마감"}</span>
+              <span>${item.end_date ? `마감일 ${escapeHtml(item.end_date)}` : item.deadline ? escapeHtml(item.deadline) : "상시 · 조기마감"}</span>
             </div>
 
             <a
