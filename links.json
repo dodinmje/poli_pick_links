@@ -1,6 +1,43 @@
 [
   {
-    "post_no": "012",
+    "post_no": "014",
+    "plcy_no": "COUPON_f45cb929fed9",
+    "media_id": "18358491904271761",
+    "media_ids": [
+      "18358491904271761"
+    ],
+    "title": "한솥도시락 배달의민족 3,000원 할인",
+    "category": "생활·할인",
+    "deadline": "~ 2027.01.03(일) 마감",
+    "end_date": "2027-01-03",
+    "expired": false,
+    "summary": "대상: 배달의민족 입점 전국 한솥도시락 주문 고객\n혜택: 배달의민족 한솥도시락 3,000원 할인 쿠폰\n신청: 배달의민족 앱에서 한솥도시락 쿠폰 다운로드 후 결제 적용",
+    "details": {
+      "overview": "배달의민족 전용 할인 혜택",
+      "headline_benefit": "배달의민족 한솥도시락 3,000원 할인 쿠폰",
+      "quick_target": "배달의민족 입점 전국 한솥도시락 주문 고객",
+      "quick_period": "~ 2027.01.03(일) 마감",
+      "quick_region": "전국",
+      "target": "배달의민족 입점 전국 한솥도시락 주문 고객\n배달의민족 한솥도시락 주문 고객\n배달의민족 앱 이용 고객 (매장별 최소주문금액 확인)",
+      "benefit": "배달의민족 한솥도시락 3,000원 할인 쿠폰\n배민 입점 전국 한솥도시락 가맹점 대상\n매장별 최소주문금액은 앱에서 확인",
+      "period": "~ 2027.01.03(일) 마감",
+      "how_to_apply": [
+        "배달의민족 앱에서 가까운 한솥도시락 매장 검색",
+        "매장 페이지 또는 이벤트 배너에서 3,000원 쿠폰 받기",
+        "최소주문금액 확인 후 결제 단계에서 쿠폰 적용"
+      ],
+      "cautions": [
+        "연말·연초 넉넉하게 1월 3일까지!",
+        "결제 전 쿠폰 적용 꼭 체크하세요!",
+        "가맹점 부담 없이 본사·배민 전액 지원!"
+      ]
+    },
+    "source_url": "https://www.foodbank.co.kr/news/articleView.html?idxno=68904",
+    "url": "https://www.foodbank.co.kr/news/articleView.html?idxno=68904",
+    "posted_at": "2026-12-23 08:00:52"
+  },
+  {
+    "post_no": "013",
     "plcy_no": "COUPON_29c1e6fb845f",
     "media_id": "18124634474080816",
     "media_ids": [
@@ -37,7 +74,7 @@
     "posted_at": "2026-12-22 18:00:55"
   },
   {
-    "post_no": "011",
+    "post_no": "012",
     "plcy_no": "GOV_025db8567d47",
     "media_id": "18114020684338070",
     "media_ids": [
@@ -75,7 +112,7 @@
     "posted_at": "2026-12-21 18:00:51"
   },
   {
-    "post_no": "010",
+    "post_no": "011",
     "plcy_no": "COUPON_80dc161aff3f",
     "media_id": "18128367020473388",
     "media_ids": [
@@ -114,12 +151,38 @@
     "posted_at": "2026-12-20 18:00:50"
   },
   {
+    "post_no": "010",
+    "plcy_no": "CARTOON_20261219",
+    "media_id": "",
+    "media_ids": [],
+    "title": "청년정책 네컷 만화 (대부분 만 34세까지)",
+    "category": "생활·할인",
+    "deadline": "상시",
+    "end_date": null,
+    "expired": false,
+    "summary": "청년정책 대부분 만 34세까지 지원 안내 네컷 만화",
+    "details": {
+      "overview": "",
+      "headline_benefit": "청년정책 네컷 만화 (대부분 만 34세까지)",
+      "quick_target": "전국",
+      "quick_period": "상시",
+      "quick_region": "전국",
+      "target": "",
+      "benefit": "",
+      "period": "상시",
+      "how_to_apply": [],
+      "cautions": []
+    },
+    "source_url": "",
+    "url": "",
+    "posted_at": "2026-12-19 19:00:00"
+  },
+  {
     "post_no": "009",
     "plcy_no": "COUPON_4ed199ac44ff",
     "media_id": "17882214693572278",
     "media_ids": [
       "18137578918666191",
-      "17915836632306763",
       "17882214693572278"
     ],
     "title": "버거킹 와퍼 단품 4,900원 행사",
@@ -219,42 +282,6 @@
     "posted_at": "2026-12-17 08:40:25"
   },
   {
-    "post_no": "006",
-    "plcy_no": "GOV_eb5b2225d066",
-    "media_id": "18125292436962653",
-    "media_ids": [
-      "18125292436962653"
-    ],
-    "title": "[12.20. 마감] 치킨·피자·커피 360명! 행정안전부 × 다음 사회연대경....",
-    "category": "생활·할인",
-    "deadline": "전국 대상 · 12월 20일까지",
-    "end_date": "2026-12-20",
-    "expired": true,
-    "summary": "대상: [전국 대상] 퀴즈·응모 참여자\n혜택: 1만원 상당 기프티콘\n신청: 행정안전부 × 다음 이벤트 페이지 접속",
-    "details": {
-      "overview": "행정안전부 핵심 조건 한눈에 보기",
-      "headline_benefit": "1만원 상당 기프티콘",
-      "quick_target": "퀴즈·응모 참여자",
-      "quick_period": "~ 2026.12.20(일) 마감 · 12월 20일까지",
-      "quick_region": "전국",
-      "target": "[전국 대상] 퀴즈·응모 참여자",
-      "benefit": "1만원 상당 기프티콘\n치킨·피자·커피 교환권\n총 360명 추첨 증정",
-      "period": "~ 2026.12.20(일) 마감 · 12월 20일까지",
-      "how_to_apply": [
-        "행정안전부 × 다음 이벤트 페이지 접속",
-        "사회연대경제 퀴즈 정답 제출하기",
-        "12월 20일까지 응모 완료 확인"
-      ],
-      "cautions": [
-        "오답도 인정하니 걱정 없이 도전하세요",
-        "예산 또는 수량 소진 시 조기 마감될 수 있습니다."
-      ]
-    },
-    "source_url": "https://blog.naver.com/3snhstory/224515109699",
-    "url": "https://blog.naver.com/3snhstory/224515109699",
-    "posted_at": "2026-12-16 23:26:20"
-  },
-  {
     "post_no": "005",
     "plcy_no": "GOV_561a6225678d",
     "media_id": "18142561762658452",
@@ -288,7 +315,7 @@
     },
     "source_url": "https://blog.naver.com/dha05122/224518355426",
     "url": "https://blog.naver.com/dha05122/224518355426",
-    "posted_at": "2026-12-16 23:25:18"
+    "posted_at": "2026-12-16 23:32:00"
   },
   {
     "post_no": "004",
@@ -325,7 +352,7 @@
     },
     "source_url": "https://www.gg.go.kr/myggd/vol197/2_1.php",
     "url": "https://www.gg.go.kr/myggd/vol197/2_1.php",
-    "posted_at": "2026-12-16 23:24:20"
+    "posted_at": "2026-12-16 23:31:00"
   },
   {
     "post_no": "003",
@@ -361,7 +388,43 @@
     },
     "source_url": "https://account.gfgf.kr/main/freshman_main.do",
     "url": "https://account.gfgf.kr/main/freshman_main.do",
-    "posted_at": "2026-12-16 23:23:17"
+    "posted_at": "2026-12-16 23:30:00"
+  },
+  {
+    "post_no": "006",
+    "plcy_no": "GOV_eb5b2225d066",
+    "media_id": "18125292436962653",
+    "media_ids": [
+      "18125292436962653"
+    ],
+    "title": "[12.20. 마감] 치킨·피자·커피 360명! 행정안전부 × 다음 사회연대경....",
+    "category": "생활·할인",
+    "deadline": "전국 대상 · 12월 20일까지",
+    "end_date": "2026-12-20",
+    "expired": true,
+    "summary": "대상: [전국 대상] 퀴즈·응모 참여자\n혜택: 1만원 상당 기프티콘\n신청: 행정안전부 × 다음 이벤트 페이지 접속",
+    "details": {
+      "overview": "행정안전부 핵심 조건 한눈에 보기",
+      "headline_benefit": "1만원 상당 기프티콘",
+      "quick_target": "퀴즈·응모 참여자",
+      "quick_period": "~ 2026.12.20(일) 마감 · 12월 20일까지",
+      "quick_region": "전국",
+      "target": "[전국 대상] 퀴즈·응모 참여자",
+      "benefit": "1만원 상당 기프티콘\n치킨·피자·커피 교환권\n총 360명 추첨 증정",
+      "period": "~ 2026.12.20(일) 마감 · 12월 20일까지",
+      "how_to_apply": [
+        "행정안전부 × 다음 이벤트 페이지 접속",
+        "사회연대경제 퀴즈 정답 제출하기",
+        "12월 20일까지 응모 완료 확인"
+      ],
+      "cautions": [
+        "오답도 인정하니 걱정 없이 도전하세요",
+        "예산 또는 수량 소진 시 조기 마감될 수 있습니다."
+      ]
+    },
+    "source_url": "https://blog.naver.com/3snhstory/224515109699",
+    "url": "https://blog.naver.com/3snhstory/224515109699",
+    "posted_at": "2026-12-16 23:26:20"
   },
   {
     "post_no": "002",
