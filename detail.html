@@ -80,10 +80,21 @@
     }
 
     .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 13px;
       font-weight: 800;
       color: var(--primary);
-      opacity: 0.75;
+      opacity: 0.9;
+    }
+
+    .brand-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(27, 42, 74, 0.12);
     }
 
     .detail-card {
@@ -538,7 +549,7 @@
   <main class="container">
     <div class="top-bar">
       <a class="back-link" href="index.html">← 전체 목록으로</a>
-      <span class="brand-tag">@poli_pick</span>
+      <span class="brand-tag"><img class="brand-avatar" src="assets/profile.png" alt="@poli_pick" width="24" height="24" />@poli_pick</span>
     </div>
 
     <div id="detailRoot">
