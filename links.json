@@ -299,26 +299,32 @@
     "media_ids": [
       "17930703906200688"
     ],
-    "title": "배민, 27일까지 다회용기 주문 7000원 할인…광명",
+    "title": "배민 다회용기 주문 7,000원 할인 (광명·천안 1만원)",
     "category": "생활·할인",
-    "deadline": "광명시 한정",
+    "deadline": "~ 2026.12.27(일) 마감 · 선착순",
     "end_date": "2026-12-27",
     "expired": false,
-    "summary": "대상: 전국\n혜택: 최대 1만원 할인…친환경 배달 확대 배민 / 최대 1만원 할인…친환경 배달 확대 전자신문",
+    "summary": "대상: 배민 다회용기 서비스 지역 주문 고객 (서울·인천·제주, 경기 일부, 천안)\n혜택: 7,000원 할인 쿠폰, 광명·천안은 1만원 (계정당 최대 3회)\n신청: 배민 앱에서 '다회용기' 검색 후 주문할 때 다회용기 사용 선택",
     "details": {
-      "overview": "요기요 는 요기패스 Plus 첫 달 구독료를 12월 31일까지 면제합니다. 쿠팡이츠와 땡겨요 는 브랜드별 쿠폰 이 12월 내내 이어집니다. 배민 배짱 할인 이 무엇인…",
-      "headline_benefit": "배민, 27일까지 다회용기 주문 7000원 할인…광명",
-      "quick_target": "전국",
-      "quick_period": "상시 · 공고별 상이",
-      "quick_region": "광명시",
-      "target": "전국",
-      "benefit": "",
-      "period": "상시 · 공고별 상이",
-      "how_to_apply": [],
-      "cautions": []
+      "overview": "배달의민족 다회용기 주문 연말 할인 쿠폰",
+      "headline_benefit": "7,000원 할인 (광명·천안 1만원)",
+      "quick_target": "배민 다회용기 서비스 지역 주문 고객",
+      "quick_period": "~ 2026.12.27(일) 마감 · 선착순",
+      "quick_region": "서울·인천·제주, 경기 일부, 천안",
+      "target": "배민 다회용기 서비스 지역 주문 고객\n서울, 김포·수원·시흥·안산·안성·용인·평택·화성·광명, 인천, 제주, 천안",
+      "benefit": "다회용기 주문 시 7,000원 할인 쿠폰\n광명시·천안시는 1만원 할인 쿠폰\n계정당 최대 3회",
+      "period": "~ 2026.12.27(일) 마감\n준비된 수량이 소진되면 일찍 종료",
+      "how_to_apply": [
+        "배민 앱 검색창에 '다회용기' 입력",
+        "가게를 고르고 주문할 때 다회용기 사용 선택",
+        "식사 후 QR코드로 용기 반납 신청"
+      ],
+      "cautions": [
+        "선착순이라 일찍 끝날 수 있음"
+      ]
     },
-    "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE54OWYyQVVfNTlJM25KZ01ySXZKVmIxMmNubGxQdFBEWmEzQWprVFgwWjZkbU9IaWExcENqU1VCSnlSQUE0T29ZMjFkU0U1TW1FNmhSUDlwRnRFUDczWFNkamZpdXoydndVcllLbWk1MWNhQQ?oc=5",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE54OWYyQVVfNTlJM25KZ01ySXZKVmIxMmNubGxQdFBEWmEzQWprVFgwWjZkbU9IaWExcENqU1VCSnlSQUE0T29ZMjFkU0U1TW1FNmhSUDlwRnRFUDczWFNkamZpdXoydndVcllLbWk1MWNhQQ?oc=5",
+    "source_url": "https://www.news2day.co.kr/article/20261214500047",
+    "url": "https://www.news2day.co.kr/article/20261214500047",
     "posted_at": "2026-12-17 08:40:25"
   },
   {
@@ -366,19 +372,19 @@
     ],
     "title": "경기 컬처패스",
     "category": "청년정책",
-    "deadline": "경기도 · 선착순 지급",
-    "end_date": null,
+    "deadline": "~ 2026.12.31(목) · 조기 마감될 수 있음",
+    "end_date": "2026-12-31",
     "expired": false,
     "summary": "대상: [경기도민] 문화생활 누리는 청년·도민\n혜택: 연 최대 6만원 지원\n신청: 경기 컬처패스 공식 앱·포털 접속",
     "details": {
       "overview": "문화소비쿠폰 지원을 통해 도민 문화 향유 기회 확대 및 경기도 대표 문화관광플랫폼 육성",
       "headline_benefit": "연 최대 6만원 지원",
       "quick_target": "문화생활 누리는 청년·도민",
-      "quick_period": "예산 소진 시까지 (선착순)",
+      "quick_period": "~ 2026.12.31(목) · 조기 마감될 수 있음",
       "quick_region": "경기도",
       "target": "[경기도민] 문화생활 누리는 청년·도민",
       "benefit": "- 26년부터 1인당 지원 한도(2.5만원 → 6만원 내) 확대 및 연중 상시 발급\n- 쿠폰 지원 분야, 지원 금액 및 사용처 확대로 일상 속 문화 향유 확산",
-      "period": "예산 소진 시까지 (선착순)",
+      "period": "~ 2026.12.31(목)\n쿠폰이 소진되면 신규 신청이 일찍 닫힐 수 있음",
       "how_to_apply": [
         "경기 컬처패스 공식 앱·포털 접속",
         "도민 인증 후 문화지원금 신청",
@@ -390,8 +396,8 @@
         "※ 위 내용은 사업 안내를 위함으로, 사업 기간 및 제출 서류 등은 반드시 사업 추진 기관의 상세 공고를 확인하시길 바랍니다."
       ]
     },
-    "source_url": "https://www.gg.go.kr/myggd/vol197/2_1.php",
-    "url": "https://www.gg.go.kr/myggd/vol197/2_1.php",
+    "source_url": "https://www.gg.go.kr/myggd/vol201/1_4.php",
+    "url": "https://www.gg.go.kr/myggd/vol201/1_4.php",
     "posted_at": "2026-12-16 23:31:00"
   },
   {
@@ -403,19 +409,19 @@
     ],
     "title": "청년 노동자 통장 운영",
     "category": "청년정책",
-    "deadline": "경기도 · 연중 모집 확인",
-    "end_date": null,
-    "expired": false,
+    "deadline": "모집 마감 (다음 모집은 공식 홈페이지 공지 확인)",
+    "end_date": "2025-08-18",
+    "expired": true,
     "summary": "대상: [경기도 거주] 일하는 만 19~39세 청년\n혜택: 매월 10만원 저축 시 2년 만기 580만원\n신청: 경기도 청년 노동자 통장 공고 확인",
     "details": {
       "overview": "도내 청년 노동자 근로 의지 고취 및 자산형성 지원을 통한 자립기반 마련",
       "headline_benefit": "매월 10만원 저축 시 2년 만기 580만원",
       "quick_target": "일하는 만 19~39세 청년",
-      "quick_period": "연중 모집 (공고별 상이)",
+      "quick_period": "현재 모집 기간 아님 (매년 공고 후 모집)",
       "quick_region": "경기도",
       "target": "[경기도 거주] 일하는 만 19~39세 청년\n- 근로유형에 관계없이 공고일 기준 근로하는 청년\n* 휴직자(육아휴직자)는 신청가능. 국가근로장학생은 신청불가\n- 공고일 기준 주민등록상 주소지가 경기도인 청년\n※ 주민등록번호 부여자만 신청 가능(재외국인 신청 불가)",
       "benefit": "- 자산형성지원 : 매월 10만원 저축, 2년 만기 시 최대 580만원(지역화폐 100만원 포함) 지급, 참여자 저축 10만원 + 경기도 지원금 14만2천원\n(경기도 거주·저축·근로 동시 충족 시 매달 적립)\n- 사회적 자립역량 강화 지원 : 재무·노무 상담, 금융 교육",
-      "period": "연중 모집 (공고별 상이)",
+      "period": "현재 모집 기간 아님 (매년 공고 후 모집)",
       "how_to_apply": [
         "경기도 청년 노동자 통장 공고 확인",
         "자격·소득 요건 및 서류 준비",
