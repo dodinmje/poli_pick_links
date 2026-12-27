@@ -1,5 +1,98 @@
 [
   {
+    "post_no": "018",
+    "plcy_no": "",
+    "media_id": "18152759041606341",
+    "media_ids": [
+      "18152759041606341"
+    ],
+    "title": "2026-12-28_mega_coffee_100won",
+    "category": "생활·할인",
+    "deadline": "진행중",
+    "end_date": "2026-12-28",
+    "expired": false,
+    "summary": "",
+    "details": {
+      "overview": "",
+      "headline_benefit": "2026-12-28_mega_coffee_100won",
+      "quick_target": "전국",
+      "quick_period": "상시 · 공고별 상이",
+      "quick_region": "전국",
+      "target": "",
+      "benefit": "",
+      "period": "상시 · 공고별 상이",
+      "how_to_apply": [],
+      "cautions": []
+    },
+    "source_url": "",
+    "url": "",
+    "posted_at": "2026-12-28 08:16:46"
+  },
+  {
+    "post_no": "017",
+    "plcy_no": "20260922005400113544",
+    "media_id": "18202311841395292",
+    "media_ids": [
+      "18102696827404274",
+      "18202311841395292"
+    ],
+    "title": "청년전용 저리대출상품 운영 (청년전용 버팀목 전세자금)",
+    "category": "청년정책",
+    "deadline": "잔금지급일과 전입일 중 빠른 날로부터 3개월 이내 (계약갱신은 갱신일로부터 3개월 이내)",
+    "end_date": null,
+    "expired": false,
+    "summary": "대상: 만 19세 이상 ~ 만 34세 이하 무주택 세대주(예비세대주 포함, 만 25세 미만 단독세대주 한도 1.2억원)\n혜택: 전세자금 최대 1.5억원(보증금 80% 이내), 금리 연 2.2~3.3%(지방 소재 주택 0.2%p 인하)\n신청: 기금e든든(enhuf.molit.go.kr) 온라인 신청 또는 기금 수탁은행 영업점 방문 (자산심사 상담센터 1551-3119)",
+    "details": {
+      "overview": "",
+      "headline_benefit": "전세자금 최대 1.5억원(보증금 80% 이내), 금리 연 2.2~3.3%(지방 소재 주택 0.2%p 인하)",
+      "quick_target": "만 19세 이상 ~ 만 34세 이하 무주택 세대주(예비세대주 포함, 만 25세 미만 단독세대주 한도 1.2억원)",
+      "quick_period": "잔금지급일과 전입일 중 빠른 날로부터 3개월 이내 (계약갱신은 갱신일로부터 3개월 이내)",
+      "quick_region": "전국",
+      "target": "만 19세 이상 ~ 만 34세 이하 무주택 세대주(예비세대주 포함, 만 25세 미만 단독세대주 한도 1.2억원)",
+      "benefit": "전세자금 최대 1.5억원(보증금 80% 이내), 금리 연 2.2~3.3%(지방 소재 주택 0.2%p 인하)",
+      "period": "잔금지급일과 전입일 중 빠른 날로부터 3개월 이내 (계약갱신은 갱신일로부터 3개월 이내)",
+      "how_to_apply": [
+        "기금e든든(enhuf.molit.go.kr) 온라인 신청 또는 기금 수탁은행 영업점 방문 (자산심사 상담센터 1551-3119)"
+      ],
+      "cautions": []
+    },
+    "source_url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp",
+    "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp",
+    "posted_at": "2026-12-27 18:00:51"
+  },
+  {
+    "post_no": "016",
+    "plcy_no": "COUPON_3948d55fe1c1",
+    "media_id": "18138407872740641",
+    "media_ids": [
+      "18106622885387426",
+      "18138407872740641"
+    ],
+    "title": "배스킨라빈스 크리스마스 케이크 최대 40% 할인",
+    "category": "생활·할인",
+    "deadline": "~2026.12.27(일) (X-MAS 케이크 소진 시 조기 종료 가능)",
+    "end_date": "2026-12-27",
+    "expired": true,
+    "summary": "대상: 전국 행사 매장 방문 구매 고객 (일부 제외)\n혜택: 23,000원 이상 케이크 구매 시 최대 40% 할인\n신청: 점포 현장 방문 후 해피앱 바코드 스캔 + 카카오페이/네이버페이 앱 전액 결제 (사전 문의 권장)",
+    "details": {
+      "overview": "",
+      "headline_benefit": "23,000원 이상 케이크 구매 시 최대 40% 할인",
+      "quick_target": "전국 행사 매장 방문 구매 고객 (일부 제외)",
+      "quick_period": "~2026.12.27(일) (X-MAS 케이크 소진 시 조기 종료 가능)",
+      "quick_region": "전국",
+      "target": "전국 행사 매장 방문 구매 고객 (일부 제외)",
+      "benefit": "23,000원 이상 케이크 구매 시 최대 40% 할인",
+      "period": "~2026.12.27(일) (X-MAS 케이크 소진 시 조기 종료 가능)",
+      "how_to_apply": [
+        "점포 현장 방문 후 해피앱 바코드 스캔 + 카카오페이/네이버페이 앱 전액 결제 (사전 문의 권장)"
+      ],
+      "cautions": []
+    },
+    "source_url": "https://www.baskinrobbins.co.kr/play/event/view.php?seq=680",
+    "url": "https://www.baskinrobbins.co.kr/play/event/view.php?seq=680",
+    "posted_at": "2026-12-26 18:01:12"
+  },
+  {
     "post_no": "015",
     "plcy_no": "20261030005400214653",
     "media_id": "17963504508017132",
@@ -303,7 +396,7 @@
     "category": "생활·할인",
     "deadline": "~ 2026.12.27(일) 마감 · 선착순",
     "end_date": "2026-12-27",
-    "expired": false,
+    "expired": true,
     "summary": "대상: 배민 다회용기 서비스 지역 주문 고객 (서울·인천·제주, 경기 일부, 천안)\n혜택: 7,000원 할인 쿠폰, 광명·천안은 1만원 (계정당 최대 3회)\n신청: 배민 앱에서 '다회용기' 검색 후 주문할 때 다회용기 사용 선택",
     "details": {
       "overview": "배달의민족 다회용기 주문 연말 할인 쿠폰",
