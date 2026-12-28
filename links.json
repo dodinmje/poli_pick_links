@@ -1,5 +1,96 @@
 [
   {
+    "post_no": "020",
+    "plcy_no": "",
+    "media_id": "18128676043920697",
+    "media_ids": [
+      "17966113236267714",
+      "18128676043920697"
+    ],
+    "title": "brand_coupon_배민_노브랜드버거_2026원",
+    "category": "생활·할인",
+    "deadline": "진행중",
+    "end_date": null,
+    "expired": false,
+    "summary": "",
+    "details": {
+      "overview": "",
+      "headline_benefit": "brand_coupon_배민_노브랜드버거_2026원",
+      "quick_target": "전국",
+      "quick_period": "상시 · 공고별 상이",
+      "quick_region": "전국",
+      "target": "",
+      "benefit": "",
+      "period": "상시 · 공고별 상이",
+      "how_to_apply": [],
+      "cautions": []
+    },
+    "source_url": "",
+    "url": "",
+    "posted_at": "2026-12-28 12:33:31"
+  },
+  {
+    "post_no": "019",
+    "plcy_no": "",
+    "media_id": "18134578418488225",
+    "media_ids": [
+      "18141519416499434",
+      "17929996203453214",
+      "18134578418488225"
+    ],
+    "title": "brand_coupon_메가커피_100원_하이브리드",
+    "category": "생활·할인",
+    "deadline": "진행중",
+    "end_date": null,
+    "expired": false,
+    "summary": "",
+    "details": {
+      "overview": "",
+      "headline_benefit": "brand_coupon_메가커피_100원_하이브리드",
+      "quick_target": "전국",
+      "quick_period": "상시 · 공고별 상이",
+      "quick_region": "전국",
+      "target": "",
+      "benefit": "",
+      "period": "상시 · 공고별 상이",
+      "how_to_apply": [],
+      "cautions": []
+    },
+    "source_url": "",
+    "url": "",
+    "posted_at": "2026-12-28 08:41:45"
+  },
+  {
+    "post_no": "018",
+    "plcy_no": "",
+    "media_id": "18121084901116414",
+    "media_ids": [
+      "18152759041606341",
+      "18121084901116414"
+    ],
+    "title": "2026-12-28_mega_coffee_100won",
+    "category": "생활·할인",
+    "deadline": "진행중",
+    "end_date": "2026-12-28",
+    "expired": true,
+    "summary": "",
+    "details": {
+      "overview": "",
+      "headline_benefit": "2026-12-28_mega_coffee_100won",
+      "quick_target": "전국",
+      "quick_period": "상시 · 공고별 상이",
+      "quick_region": "전국",
+      "target": "",
+      "benefit": "",
+      "period": "상시 · 공고별 상이",
+      "how_to_apply": [],
+      "cautions": []
+    },
+    "source_url": "",
+    "url": "",
+    "posted_at": "2026-12-28 08:17:55"
+  },
+  {
     "post_no": "017",
     "plcy_no": "20260922005400113544",
     "media_id": "18202311841395292",
