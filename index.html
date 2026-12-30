@@ -519,10 +519,9 @@
         />
       </div>
       <div class="filter-row" role="tablist" aria-label="카테고리 필터">
-        <button class="filter-btn active" data-filter="전체" type="button">전체</button>
-        <button class="filter-btn" data-filter="청년정책" type="button">청년정책</button>
-        <button class="filter-btn" data-filter="생활·할인" type="button">생활·할인</button>
-        <button class="filter-btn" data-filter="카툰" type="button">카툰</button>
+        <button class="filter-btn active" data-filter="청년정책" type="button" role="tab" aria-selected="true">청년정책</button>
+        <button class="filter-btn" data-filter="생활·할인" type="button" role="tab" aria-selected="false">생활·할인</button>
+        <button class="filter-btn" data-filter="카툰" type="button" role="tab" aria-selected="false">카툰</button>
       </div>
     </section>
 
@@ -557,7 +556,7 @@
       const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
 
       let allLinks = [];
-      let currentFilter = "전체";
+      let currentFilter = "청년정책";
       let currentQuery = "";
 
       function normalizeCategory(raw) {
@@ -835,9 +834,10 @@
 
       function matchesFilterAndQuery(item) {
         const cat = normalizeCategory(item.category);
-        if (currentFilter !== "전체" && cat !== currentFilter) return false;
         const q = currentQuery.trim().toLowerCase();
-        if (!q) return true;
+        if (!q) {
+          return cat === currentFilter;
+        }
 
         const qDigits = normalizePostNo(q);
         const pno = normalizePostNo(item.post_no);
@@ -858,7 +858,7 @@
       function render() {
         const activeItems = allLinks.filter((item) => !isItemExpired(item) && matchesFilterAndQuery(item));
 
-        if (currentFilter === "카툰") {
+        if (currentFilter === "카툰" && !currentQuery.trim()) {
           linkListEl.className = "cartoon-list";
           if (activeItems.length > 0) {
             linkListEl.innerHTML = activeItems.map((item) => renderCartoonCardHtml(item)).join("");
@@ -884,16 +884,23 @@
         }
       }
 
+      function setActiveTab(tabName) {
+        currentFilter = tabName;
+        filterBtns.forEach((b) => {
+          const isActive = b.dataset.filter === currentFilter;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+      }
+
       const initialTab = new URLSearchParams(window.location.search).get("tab");
       if (initialTab && filterBtns.some((b) => b.dataset.filter === initialTab)) {
-        currentFilter = initialTab;
-        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === currentFilter));
+        setActiveTab(initialTab);
       }
 
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          currentFilter = btn.dataset.filter || "전체";
-          filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          setActiveTab(btn.dataset.filter || "청년정책");
           render();
         });
       });
