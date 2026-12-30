@@ -283,7 +283,7 @@
     "media_id": "",
     "media_ids": [],
     "title": "겨울 카툰 (영하 14도)",
-    "category": "생활·할인",
+    "category": "카툰",
     "deadline": "상시",
     "end_date": null,
     "expired": false,
@@ -302,7 +302,8 @@
     },
     "source_url": "",
     "url": "",
-    "posted_at": "2026-12-26 20:00:00"
+    "posted_at": "2026-12-26 20:00:00",
+    "images": []
   },
   {
     "post_no": "007",
@@ -449,7 +450,7 @@
     "media_id": "",
     "media_ids": [],
     "title": "폴리픽(@poli_pick) 채널 소개 카툰·릴스",
-    "category": "생활·할인",
+    "category": "카툰",
     "deadline": "상시",
     "end_date": null,
     "expired": false,
@@ -468,7 +469,8 @@
     },
     "source_url": "",
     "url": "",
-    "posted_at": "2026-12-24 00:11:00"
+    "posted_at": "2026-12-24 00:11:00",
+    "images": []
   },
   {
     "post_no": "014",
@@ -628,7 +630,7 @@
     "media_id": "",
     "media_ids": [],
     "title": "청년정책 네컷 만화 (대부분 만 34세까지)",
-    "category": "생활·할인",
+    "category": "카툰",
     "deadline": "상시",
     "end_date": null,
     "expired": false,
@@ -647,7 +649,8 @@
     },
     "source_url": "",
     "url": "",
-    "posted_at": "2026-12-19 19:00:00"
+    "posted_at": "2026-12-19 19:00:00",
+    "images": []
   },
   {
     "post_no": "009",

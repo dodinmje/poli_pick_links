@@ -23,6 +23,8 @@
       --policy-fg: #0F766E;
       --deal-bg: #FFF1E6;
       --deal-fg: #C2410C;
+      --cartoon-bg: #F3EEFF;
+      --cartoon-fg: #6D28D9;
       --expired-bg: #F1F5F9;
       --expired-fg: #64748B;
     }
@@ -142,6 +144,65 @@
     .badge-deal {
       background: var(--deal-bg);
       color: var(--deal-fg);
+    }
+
+    .badge-cartoon {
+      background: var(--cartoon-bg);
+      color: var(--cartoon-fg);
+    }
+
+    .cartoon-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+
+    .cartoon-gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+
+    .cartoon-gallery-item img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .cartoon-cut-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(27, 42, 74, 0.78);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .cartoon-empty {
+      margin: 16px 0 18px;
+      padding: 28px 16px;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(109, 40, 217, 0.25);
+      background: #FAF8FF;
+      text-align: center;
+      color: #5B21B6;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .cartoon-empty small {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .deadline {
@@ -563,10 +624,47 @@
 
       function normalizeCategory(raw) {
         const val = String(raw || "").trim();
+        const lower = val.toLowerCase();
         if (val === "청년정책" || val === "youth_policy") {
           return "청년정책";
         }
+        if (val.includes("카툰") || val.includes("네컷") || val.includes("만화") || lower.includes("cartoon")) {
+          return "카툰";
+        }
         return "생활·할인";
+      }
+
+      function getBadgeClass(cat) {
+        if (cat === "청년정책") return "badge-policy";
+        if (cat === "카툰") return "badge-cartoon";
+        return "badge-deal";
+      }
+
+      function renderCartoonGallery(item, pno) {
+        const images = Array.isArray(item && item.images)
+          ? item.images.map((u) => String(u || "").trim()).filter(Boolean)
+          : [];
+        if (images.length === 0) {
+          return `
+            <div class="cartoon-empty">
+              카툰 이미지 준비 중입니다.
+              <small>assets/cartoons/${escapeHtml(pno)}/ 폴더에 이미지를 추가하면 바로 표시됩니다.</small>
+            </div>
+          `;
+        }
+        return `
+          <div class="cartoon-gallery" aria-label="카툰 이미지 목록">
+            ${images
+              .map(
+                (src, idx) => `
+                <figure class="cartoon-gallery-item">
+                  <img src="${escapeHtml(src)}" alt="${escapeHtml(item.title || "카툰")} ${idx + 1}컷" loading="lazy" />
+                  <span class="cartoon-cut-tag">${idx + 1} / ${images.length}</span>
+                </figure>`
+              )
+              .join("")}
+          </div>
+        `;
       }
 
       function normalizePostNo(raw) {
@@ -883,21 +981,39 @@
       function renderDetail(item, prevItem, nextItem) {
         const pno = normalizePostNo(item.post_no);
         const cat = normalizeCategory(item.category);
-        const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
+        const isCartoon = cat === "카툰";
+        const badgeClass = getBadgeClass(cat);
         const expired = isItemExpired(item);
-        const deadlineText = formatDeadline(item, expired);
+        const deadlineText = isCartoon ? "카툰" : formatDeadline(item, expired);
         const postedDate = formatPostedAt(item.posted_at);
-        const url = String(item.source_url || item.url || "").trim() || "https://www.youthcenter.go.kr";
+        const rawUrl = String(item.source_url || item.url || "").trim();
+        const url = rawUrl || (isCartoon ? "" : "https://www.youthcenter.go.kr");
         const title = String(item.title || "공식 링크 바로가기").trim();
 
         const details = item && typeof item.details === "object" && item.details ? item.details : {};
         const fallback = parseSummaryFallback(item.summary);
-        const subtitle = String(details.overview || "").trim();
+        const subtitle = String(details.overview || "").trim() || (isCartoon ? String(item.summary || "").trim() : "");
 
         document.title = `[#${pno}] ${title} | @poli_pick`;
 
         const prevPno = prevItem ? normalizePostNo(prevItem.post_no) : "";
         const nextPno = nextItem ? normalizePostNo(nextItem.post_no) : "";
+
+        const ctaHtml = url
+          ? `<a
+              class="cta-btn${expired ? " is-expired-cta" : ""}"
+              href="${escapeHtml(url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              출처 · 신청 바로가기 ↗
+            </a>`
+          : `<a
+              class="cta-btn"
+              href="index.html?tab=${encodeURIComponent("카툰")}"
+            >
+              카툰 탭에서 모아보기
+            </a>`;
 
         detailRoot.innerHTML = `
           <article class="detail-card">
@@ -912,22 +1028,15 @@
             <h1 class="detail-title">${escapeHtml(title)}</h1>
             ${subtitle && subtitle !== title ? `<p class="detail-subtitle">${escapeHtml(subtitle)}</p>` : ""}
 
-            ${renderHighlightCard(item, details, fallback)}
-            ${renderBodySections(item, details, fallback)}
+            ${isCartoon ? renderCartoonGallery(item, pno) : renderHighlightCard(item, details, fallback)}
+            ${isCartoon ? "" : renderBodySections(item, details, fallback)}
 
             <div class="posted-row">
               <span>${postedDate ? `게시일 ${escapeHtml(postedDate)}` : "게시일 정보 없음"}</span>
               <span>${item.end_date ? `마감일 ${escapeHtml(item.end_date)}` : escapeHtml(details.period || item.deadline || "상시 · 조기마감")}</span>
             </div>
 
-            <a
-              class="cta-btn${expired ? " is-expired-cta" : ""}"
-              href="${escapeHtml(url)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              출처 · 신청 바로가기 ↗
-            </a>
+            ${ctaHtml}
           </article>
 
           <nav class="nav-section" aria-label="이전 및 다음 혜택 이동">

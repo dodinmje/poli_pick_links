@@ -37,6 +37,8 @@
       --policy-fg: #0F766E;
       --deal-bg: #FFF1E6;
       --deal-fg: #C2410C;
+      --cartoon-bg: #F3EEFF;
+      --cartoon-fg: #6D28D9;
       --expired-bg: #F1F5F9;
       --expired-fg: #64748B;
     }
@@ -228,6 +230,200 @@
       color: var(--deal-fg);
     }
 
+    .badge-cartoon {
+      background: var(--cartoon-bg);
+      color: var(--cartoon-fg);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      white-space: nowrap;
+    }
+
+    .cartoon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cartoon-card {
+      background: var(--card);
+      border: 1.5px solid rgba(109, 40, 217, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 14px rgba(27, 42, 74, 0.05);
+    }
+
+    .cartoon-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .cartoon-date {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cartoon-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .cartoon-summary {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .cartoon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cartoon-grid.is-single {
+      grid-template-columns: 1fr;
+    }
+
+    .cartoon-cut-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F8FAFC;
+      cursor: pointer;
+      aspect-ratio: 4 / 5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cartoon-cut-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cartoon-cut-num {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(27, 42, 74, 0.78);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .cartoon-placeholder {
+      border: 1.5px dashed rgba(109, 40, 217, 0.25);
+      background: #FAF8FF;
+      border-radius: 12px;
+      padding: 22px 14px;
+      text-align: center;
+      color: #5B21B6;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .cartoon-placeholder small {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .cartoon-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .cartoon-detail-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--cartoon-fg);
+      text-decoration: none;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 16px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #0F172A;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lightbox-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
     .card-title {
       flex: 1;
       min-width: 0;
@@ -326,6 +522,7 @@
         <button class="filter-btn active" data-filter="전체" type="button">전체</button>
         <button class="filter-btn" data-filter="청년정책" type="button">청년정책</button>
         <button class="filter-btn" data-filter="생활·할인" type="button">생활·할인</button>
+        <button class="filter-btn" data-filter="카툰" type="button">카툰</button>
       </div>
     </section>
 
@@ -337,6 +534,21 @@
       인스타그램 DM에서 받은 번호(#001~)로 바로 찾아볼 수 있습니다.
     </footer>
   </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="카툰 이미지 확대 보기">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightboxTitle">카툰</span>
+        <button id="lightboxClose" class="lightbox-btn" type="button">닫기 ✕</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <button id="lightboxPrev" class="lightbox-btn" type="button">‹ 이전 컷</button>
+        <span id="lightboxCounter">1 / 1</span>
+        <button id="lightboxNext" class="lightbox-btn" type="button">다음 컷 ›</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -350,11 +562,80 @@
 
       function normalizeCategory(raw) {
         const val = String(raw || "").trim();
+        const lower = val.toLowerCase();
         if (val === "청년정책" || val === "youth_policy") {
           return "청년정책";
         }
+        if (val.includes("카툰") || val.includes("네컷") || val.includes("만화") || lower.includes("cartoon")) {
+          return "카툰";
+        }
         return "생활·할인";
       }
+
+      function getBadgeClass(cat) {
+        if (cat === "청년정책") return "badge-policy";
+        if (cat === "카툰") return "badge-cartoon";
+        return "badge-deal";
+      }
+
+      function getItemImages(item) {
+        return Array.isArray(item && item.images)
+          ? item.images.map((u) => String(u || "").trim()).filter(Boolean)
+          : [];
+      }
+
+      const lightboxEl = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const lightboxCounter = document.getElementById("lightboxCounter");
+      const lightboxPrev = document.getElementById("lightboxPrev");
+      const lightboxNext = document.getElementById("lightboxNext");
+      const lightboxClose = document.getElementById("lightboxClose");
+      let lbImages = [];
+      let lbIndex = 0;
+      let lbTitle = "";
+
+      function updateLightbox() {
+        if (!lbImages.length) return;
+        lightboxImg.src = lbImages[lbIndex];
+        lightboxImg.alt = `${lbTitle} (${lbIndex + 1}/${lbImages.length})`;
+        lightboxTitle.textContent = lbTitle;
+        lightboxCounter.textContent = `${lbIndex + 1} / ${lbImages.length}`;
+        lightboxPrev.disabled = lbIndex <= 0;
+        lightboxNext.disabled = lbIndex >= lbImages.length - 1;
+      }
+
+      function openLightbox(images, index, title) {
+        lbImages = images;
+        lbIndex = Math.max(0, Math.min(index, images.length - 1));
+        lbTitle = title || "카툰";
+        updateLightbox();
+        lightboxEl.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightboxEl.classList.remove("is-open");
+        lightboxImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxPrev.addEventListener("click", () => {
+        if (lbIndex > 0) { lbIndex -= 1; updateLightbox(); }
+      });
+      lightboxNext.addEventListener("click", () => {
+        if (lbIndex < lbImages.length - 1) { lbIndex += 1; updateLightbox(); }
+      });
+      lightboxEl.addEventListener("click", (e) => {
+        if (e.target === lightboxEl) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!lightboxEl.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft" && lbIndex > 0) { lbIndex -= 1; updateLightbox(); }
+        else if (e.key === "ArrowRight" && lbIndex < lbImages.length - 1) { lbIndex += 1; updateLightbox(); }
+      });
 
       function normalizePostNo(raw) {
         const digits = String(raw || "").replace(/[^0-9]/g, "");
@@ -475,8 +756,11 @@
       function renderCardHtml(item, expired) {
         const pno = normalizePostNo(item.post_no);
         const cat = normalizeCategory(item.category);
-        const badgeClass = cat === "청년정책" ? "badge-policy" : "badge-deal";
-        const deadlineText = formatDeadline(item, expired);
+        const badgeClass = getBadgeClass(cat);
+        const images = getItemImages(item);
+        const deadlineText = cat === "카툰"
+          ? (images.length > 0 ? `${images.length}컷 보기` : "이미지 준비중")
+          : formatDeadline(item, expired);
 
         const cardClasses = [
           "link-card",
@@ -498,6 +782,54 @@
             <span class="deadline${expired ? " is-expired-badge" : ""}">${escapeHtml(deadlineText)}</span>
             <span class="chevron-right" aria-hidden="true">›</span>
           </a>
+        `;
+      }
+
+      function renderCartoonCardHtml(item) {
+        const pno = normalizePostNo(item.post_no);
+        const title = String(item.title || "카툰").trim();
+        const summary = String(item.summary || "").trim();
+        const postedDate = String(item.posted_at || "").slice(0, 10);
+        const images = getItemImages(item);
+        const gridClass = images.length === 1 ? "cartoon-grid is-single" : "cartoon-grid";
+
+        const galleryHtml = images.length > 0
+          ? `<div class="${gridClass}">
+              ${images
+                .map(
+                  (src, idx) => `
+                  <button
+                    type="button"
+                    class="cartoon-cut-btn"
+                    data-post-no="${escapeHtml(pno)}"
+                    data-cut-idx="${idx}"
+                    aria-label="${escapeHtml(title)} ${idx + 1}번째 컷 확대 보기"
+                  >
+                    <img src="${escapeHtml(src)}" alt="${escapeHtml(title)} ${idx + 1}컷" loading="lazy" />
+                    <span class="cartoon-cut-num">${idx + 1}/${images.length}</span>
+                  </button>`
+                )
+                .join("")}
+            </div>`
+          : `<div class="cartoon-placeholder">
+              카툰 이미지 준비 중입니다.
+              <small>assets/cartoons/${escapeHtml(pno)}/ 폴더에 이미지를 넣으면 여기에서 바로 볼 수 있어요.</small>
+            </div>`;
+
+        return `
+          <article id="post-${escapeHtml(pno)}" class="cartoon-card">
+            <div class="cartoon-header">
+              <span class="post-no-badge">#${escapeHtml(pno)}</span>
+              <span class="badge badge-cartoon">카툰</span>
+              ${postedDate ? `<span class="cartoon-date">${escapeHtml(postedDate)}</span>` : ""}
+            </div>
+            <h2 class="cartoon-title">${escapeHtml(title)}</h2>
+            ${summary ? `<p class="cartoon-summary">${escapeHtml(summary)}</p>` : ""}
+            ${galleryHtml}
+            <div class="cartoon-footer">
+              <a class="cartoon-detail-link" href="detail.html?no=${encodeURIComponent(pno)}">상세 페이지 보기 ›</a>
+            </div>
+          </article>
         `;
       }
 
@@ -526,11 +858,36 @@
       function render() {
         const activeItems = allLinks.filter((item) => !isItemExpired(item) && matchesFilterAndQuery(item));
 
+        if (currentFilter === "카툰") {
+          linkListEl.className = "cartoon-list";
+          if (activeItems.length > 0) {
+            linkListEl.innerHTML = activeItems.map((item) => renderCartoonCardHtml(item)).join("");
+            linkListEl.querySelectorAll(".cartoon-cut-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const pno = btn.dataset.postNo || "";
+                const cutIdx = Number(btn.dataset.cutIdx || 0);
+                const found = activeItems.find((it) => normalizePostNo(it.post_no) === pno);
+                if (found) openLightbox(getItemImages(found), cutIdx, found.title || "카툰");
+              });
+            });
+          } else {
+            linkListEl.innerHTML = '<div class="empty-state">조건에 맞는 카툰이 없습니다.</div>';
+          }
+          return;
+        }
+
+        linkListEl.className = "list";
         if (activeItems.length > 0) {
           linkListEl.innerHTML = activeItems.map((item) => renderCardHtml(item, false)).join("");
         } else {
           linkListEl.innerHTML = '<div class="empty-state">현재 신청 가능한 혜택 중 조건에 맞는 항목이 없습니다.</div>';
         }
+      }
+
+      const initialTab = new URLSearchParams(window.location.search).get("tab");
+      if (initialTab && filterBtns.some((b) => b.dataset.filter === initialTab)) {
+        currentFilter = initialTab;
+        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === currentFilter));
       }
 
       filterBtns.forEach((btn) => {
