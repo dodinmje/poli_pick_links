@@ -280,8 +280,10 @@
   {
     "post_no": "019",
     "plcy_no": "CARTOON_WINTER_20261226",
-    "media_id": "",
-    "media_ids": [],
+    "media_id": "18080046668480680",
+    "media_ids": [
+      "18080046668480680"
+    ],
     "title": "겨울 카툰 (영하 14도)",
     "category": "카툰",
     "deadline": "상시",
@@ -303,7 +305,12 @@
     "source_url": "",
     "url": "",
     "posted_at": "2026-12-26 20:00:00",
-    "images": []
+    "images": [
+      "assets/cartoons/019/01.jpg",
+      "assets/cartoons/019/02.jpg",
+      "assets/cartoons/019/03.jpg",
+      "assets/cartoons/019/04.jpg"
+    ]
   },
   {
     "post_no": "007",
@@ -447,8 +454,11 @@
   {
     "post_no": "015",
     "plcy_no": "INTRO_POLI_PICK_20261224",
-    "media_id": "",
-    "media_ids": [],
+    "media_id": "18151490614585090",
+    "media_ids": [
+      "18151490614585090",
+      "18040709525664676"
+    ],
     "title": "폴리픽(@poli_pick) 채널 소개 카툰·릴스",
     "category": "카툰",
     "deadline": "상시",
@@ -470,7 +480,12 @@
     "source_url": "",
     "url": "",
     "posted_at": "2026-12-24 00:11:00",
-    "images": []
+    "images": [
+      "assets/cartoons/015/01.jpg",
+      "assets/cartoons/015/02.jpg",
+      "assets/cartoons/015/03.jpg",
+      "assets/cartoons/015/04.jpg"
+    ]
   },
   {
     "post_no": "014",
@@ -627,8 +642,10 @@
   {
     "post_no": "010",
     "plcy_no": "CARTOON_20261219",
-    "media_id": "",
-    "media_ids": [],
+    "media_id": "18122743013043098",
+    "media_ids": [
+      "18122743013043098"
+    ],
     "title": "청년정책 네컷 만화 (대부분 만 34세까지)",
     "category": "카툰",
     "deadline": "상시",
@@ -650,7 +667,12 @@
     "source_url": "",
     "url": "",
     "posted_at": "2026-12-19 19:00:00",
-    "images": []
+    "images": [
+      "assets/cartoons/010/01.jpg",
+      "assets/cartoons/010/02.jpg",
+      "assets/cartoons/010/03.jpg",
+      "assets/cartoons/010/04.jpg"
+    ]
   },
   {
     "post_no": "009",
