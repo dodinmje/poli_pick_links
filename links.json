@@ -1,5 +1,40 @@
 [
   {
+    "post_no": "028",
+    "plcy_no": "CARTOON_NEWYEAR_AGE_20261230",
+    "media_id": "18137658181689296",
+    "media_ids": [
+      "18137658181689296"
+    ],
+    "title": "새해 네컷 만화 (한 살 더 먹으면 만 35세)",
+    "category": "카툰",
+    "deadline": "상시",
+    "end_date": null,
+    "expired": false,
+    "summary": "떡국 먹고 한 살 더 먹었다가 청년 지원금 나이 조건(만 34세 이하)을 떠올리는 새해 네컷 만화",
+    "details": {
+      "overview": "",
+      "headline_benefit": "새해 네컷 만화 (한 살 더 먹으면 만 35세)",
+      "quick_target": "전국",
+      "quick_period": "상시",
+      "quick_region": "전국",
+      "target": "",
+      "benefit": "",
+      "period": "상시",
+      "how_to_apply": [],
+      "cautions": []
+    },
+    "source_url": "",
+    "url": "",
+    "posted_at": "2026-12-30 19:41:49",
+    "images": [
+      "assets/cartoons/028/01.jpg",
+      "assets/cartoons/028/02.jpg",
+      "assets/cartoons/028/03.jpg",
+      "assets/cartoons/028/04.jpg"
+    ]
+  },
+  {
     "post_no": "027",
     "plcy_no": "20260922005400113542",
     "media_id": "17994082748874965",
